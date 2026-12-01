@@ -1,14 +1,14 @@
 import { FileText } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Badge } from '@/components/ui/badge';
 import { documents } from '@/data/documents';
 import { questions } from '@/data/questions';
 
 const mb = (b: number) => `${(b / 1024 / 1024).toFixed(1)} MB`;
+const lectureDocuments = documents.filter((doc) => doc.kind === 'lecture');
 
 export function MaterialsPage() {
   const refCount = (docId: string) =>
-    docId === 'final-exam' ? questions.length : questions.filter((q) => q.references.some((r) => r.documentId === docId)).length;
+    questions.filter((q) => q.references.some((r) => r.documentId === docId)).length;
   return (
     <div className="flex flex-col gap-6">
       <div>
@@ -16,7 +16,7 @@ export function MaterialsPage() {
         <p className="mt-2 text-muted">เปิดเอกสารทีละไฟล์ ระบบจะโหลดเฉพาะหน้าที่เปิดอ่าน</p>
       </div>
       <ul className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
-        {documents.map((d) => (
+        {lectureDocuments.map((d) => (
           <li key={d.id}>
             <Link
               to={`/materials/${d.id}?page=1`}
@@ -26,10 +26,7 @@ export function MaterialsPage() {
                 <FileText className="h-6 w-6" aria-hidden />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-semibold text-primary">{d.chapterLabel}</span>
-                  {d.kind === 'exam' && <Badge tone="warning">ข้อสอบต้นฉบับ</Badge>}
-                </span>
+                <span className="text-sm font-semibold text-primary">{d.chapterLabel}</span>
                 <span className="mt-1 block font-semibold">{d.title}</span>
                 <span className="mt-1 block text-sm text-muted">
                   {d.pageCount} หน้า · {mb(d.sizeBytes)} · อ้างอิงใน {refCount(d.id)} ข้อ
