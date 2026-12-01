@@ -85,6 +85,18 @@ describe('question bank integrity', () => {
     expect(extraQuestions.find((q) => q.number === 166)!.referenceStatus).toBe('reference_not_found');
   });
 
+  it('gives each verified supplementary choice its own reason instead of repeating the choice text', () => {
+    const examples = [
+      { id: 'q101', choice: 'b', reason: /MAC/ },
+      { id: 'q101', choice: 'd', reason: /LAN/ },
+      { id: 'q128', choice: 'a', reason: /2301/ },
+      { id: 'q166', choice: 'c', reason: /11000000/ },
+    ] as const;
+    for (const { id, choice, reason } of examples) {
+      expect(questionById(id)?.choiceExplanations[choice], `${id}/${choice}`).toMatch(reason);
+    }
+  });
+
   it('extra questions are found by id for practice/exam sessions', () => {
     expect(questionById('q205')?.bank).toBe('extra');
     expect(questionById('q01')?.bank).toBe('main');

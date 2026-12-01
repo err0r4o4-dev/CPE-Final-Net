@@ -1,6 +1,7 @@
 import type { ChoiceId, Question, Reference } from '../schema';
 import { CHOICE_IDS } from '../schema';
 import raw from './extra-101-205.json';
+import { extraChoiceExplanations } from './extra-choice-explanations';
 
 /**
  * Separate practice set 101–205 ("แนวข้อสอบเพิ่มเติม: หัวข้อที่ยังขาด").
@@ -76,10 +77,12 @@ function convert(q: RawQuestion): Question {
   const key = THAI_TO_ID[q.correctOptionId]!;
   const refs = toRefs(q);
   const isSubnet = q.chapter === 'subnet';
+  const explanations = extraChoiceExplanations[q.id];
   const choiceExplanations = {} as Record<ChoiceId, string>;
   CHOICE_IDS.forEach((id, idx) => {
     const text = q.options[idx]!.text;
-    choiceExplanations[id] = id === key ? `${text} — ตรงกับสิ่งที่โจทย์ถาม` : `${text} — จึงไม่ใช่คำตอบของข้อนี้`;
+    choiceExplanations[id] =
+      explanations?.[idx] ?? (id === key ? `${text} — ตรงกับสิ่งที่โจทย์ถาม` : `${text} — จึงไม่ใช่คำตอบของข้อนี้`);
   });
   return {
     id: `q${q.id}`,
