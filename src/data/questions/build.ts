@@ -146,6 +146,7 @@ export function q(i: QInput): Question {
   return {
     id: `q${String(i.n).padStart(2, '0')}`,
     number: i.n,
+    bank: 'main',
     chapterId: i.ch,
     topic: i.topic,
     text: i.text,

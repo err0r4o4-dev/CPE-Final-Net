@@ -50,6 +50,7 @@ export const PracticeSessionSchema = z.object({
   index: z.number().int().nonnegative(),
   /** Submitted answers in this session. */
   answers: z.record(z.string(), ChoiceIdSchema),
+  draftAnswers: z.record(z.string(), ChoiceIdSchema).optional(),
   startedAt: z.number(),
 });
 export type PracticeSession = z.infer<typeof PracticeSessionSchema>;

@@ -1,0 +1,4645 @@
+{
+  "course": "CPE330",
+  "title": "แนวข้อสอบเพิ่มเติม: หัวข้อที่ยังขาด",
+  "count": 105,
+  "questionRange": [
+    101,
+    205
+  ],
+  "pageNumbering": "1-based PDF page number",
+  "note": "ข้อสอบจำลอง ไม่ใช่ข้อสอบจริง; บท 28 เป็นหมวดที่กำหนดสำหรับ Cryptography ซึ่งไฟล์ระบุ Chapter 30 ภายใน; Subnetting อ้างอิงรูปแบบข้อ 72–76 หน้า 9 ของข้อสอบเดิม",
+  "questions": [
+    {
+      "id": 101,
+      "chapter": "20",
+      "chapterTitle": "Network Layer Protocols",
+      "topic": "ARP Request",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "เมื่อ Host ต้องการทราบ MAC Address ของ IPv4 ปลายทางใน LAN เดียวกัน และไม่มีข้อมูลใน ARP Cache จะส่ง ARP Request แบบใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Anycast"
+        },
+        {
+          "id": "ข",
+          "text": "Unicast"
+        },
+        {
+          "id": "ค",
+          "text": "Multicast"
+        },
+        {
+          "id": "ง",
+          "text": "Broadcast"
+        },
+        {
+          "id": "จ",
+          "text": "Loopback"
+        }
+      ],
+      "correctOptionId": "ง",
+      "answer": "Broadcast",
+      "explanation": "ARP Request ส่งแบบ Broadcast ให้ทุกเครื่องใน LAN รับและตรวจสอบ IP เป้าหมาย",
+      "references": [
+        {
+          "file": "Chapter 20_NetworkLayerIP)AfterMidterm.pdf",
+          "pdfPages": [
+            4,
+            5,
+            6,
+            7,
+            13
+          ],
+          "pageLabel": "4-7,13"
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "chapter": "20",
+      "chapterTitle": "Network Layer Protocols",
+      "topic": "ARP Reply",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "เมื่อ Host เจ้าของ IP ที่ถูกสอบถามตอบ ARP Request ตามปกติ จะส่ง ARP Reply แบบใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Unicast"
+        },
+        {
+          "id": "ข",
+          "text": "Anycast"
+        },
+        {
+          "id": "ค",
+          "text": "Broadcast"
+        },
+        {
+          "id": "ง",
+          "text": "Flooding ทุกเครือข่าย"
+        },
+        {
+          "id": "จ",
+          "text": "Multicast"
+        }
+      ],
+      "correctOptionId": "ก",
+      "answer": "Unicast",
+      "explanation": "ARP Reply ส่งกลับตรงไปยังผู้ร้องขอ",
+      "references": [
+        {
+          "file": "Chapter 20_NetworkLayerIP)AfterMidterm.pdf",
+          "pdfPages": [
+            7,
+            13
+          ],
+          "pageLabel": "7,13"
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "chapter": "20",
+      "chapterTitle": "Network Layer Protocols",
+      "topic": "ARP Packet",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ค่า Operation ใน ARP Request และ ARP Reply ตามลำดับคือข้อใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "1 และ 0"
+        },
+        {
+          "id": "ข",
+          "text": "0 และ 1"
+        },
+        {
+          "id": "ค",
+          "text": "2 และ 3"
+        },
+        {
+          "id": "ง",
+          "text": "1 และ 2"
+        },
+        {
+          "id": "จ",
+          "text": "2 และ 1"
+        }
+      ],
+      "correctOptionId": "ง",
+      "answer": "1 และ 2",
+      "explanation": "Operation ระบุชนิดข้อความ โดย Request = 1 และ Reply = 2",
+      "references": [
+        {
+          "file": "Chapter 20_NetworkLayerIP)AfterMidterm.pdf",
+          "pdfPages": [
+            8
+          ],
+          "pageLabel": "8"
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "chapter": "20",
+      "chapterTitle": "Network Layer Protocols",
+      "topic": "ARP Encapsulation",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "EtherType ของ Ethernet Frame ที่บรรจุ ARP คือค่าใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "0x86DD"
+        },
+        {
+          "id": "ข",
+          "text": "0x0001"
+        },
+        {
+          "id": "ค",
+          "text": "0x0800"
+        },
+        {
+          "id": "ง",
+          "text": "0x0806"
+        },
+        {
+          "id": "จ",
+          "text": "0x0002"
+        }
+      ],
+      "correctOptionId": "ง",
+      "answer": "0x0806",
+      "explanation": "EtherType 0x0806 ระบุ ARP; 0x0800 ระบุ IPv4",
+      "references": [
+        {
+          "file": "Chapter 20_NetworkLayerIP)AfterMidterm.pdf",
+          "pdfPages": [
+            10
+          ],
+          "pageLabel": "10"
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "chapter": "20",
+      "chapterTitle": "Network Layer Protocols",
+      "topic": "ARP Next Hop",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "Host ต้องการส่ง IP Packet ไปยังอีกเครือข่ายหนึ่งผ่าน Default Gateway หากยังไม่ทราบ MAC ที่ต้องใช้ จะ ARP หา MAC ของใคร?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Router ทุกตัวบนเส้นทาง"
+        },
+        {
+          "id": "ข",
+          "text": "DNS Root Server"
+        },
+        {
+          "id": "ค",
+          "text": "Host ปลายทางที่อยู่อีกเครือข่าย"
+        },
+        {
+          "id": "ง",
+          "text": "Default Gateway ใน LAN ของตน"
+        },
+        {
+          "id": "จ",
+          "text": "Switch ทุกตัวบนเส้นทาง"
+        }
+      ],
+      "correctOptionId": "ง",
+      "answer": "Default Gateway ใน LAN ของตน",
+      "explanation": "การส่งออกนอกเครือข่ายต้องส่ง Frame ไปยัง Next Hop ซึ่งในกรณีนี้คือ Default Gateway",
+      "references": [
+        {
+          "file": "Chapter 20_NetworkLayerIP)AfterMidterm.pdf",
+          "pdfPages": [
+            12
+          ],
+          "pageLabel": "12"
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "chapter": "20",
+      "chapterTitle": "Network Layer Protocols",
+      "topic": "IPv4 Total Length",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "IPv4 Datagram มี Total Length 1000 bytes และ Header 20 bytes จะมี Payload กี่ bytes?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "1000"
+        },
+        {
+          "id": "ข",
+          "text": "980"
+        },
+        {
+          "id": "ค",
+          "text": "1020"
+        },
+        {
+          "id": "ง",
+          "text": "20"
+        },
+        {
+          "id": "จ",
+          "text": "960"
+        }
+      ],
+      "correctOptionId": "ข",
+      "answer": "980",
+      "explanation": "Total Length รวม Header และ Payload ดังนั้น 1000 − 20 = 980 bytes",
+      "references": [
+        {
+          "file": "Chapter 20_NetworkLayerIP)AfterMidterm.pdf",
+          "pdfPages": [
+            18,
+            21
+          ],
+          "pageLabel": "18,21"
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "chapter": "20",
+      "chapterTitle": "Network Layer Protocols",
+      "topic": "IPv6 Transition",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "วิธีเปลี่ยนผ่านที่อุปกรณ์รองรับ IPv4 และ IPv6 พร้อมกันเรียกว่าอะไร?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Dual Stack"
+        },
+        {
+          "id": "ข",
+          "text": "Multiplexing"
+        },
+        {
+          "id": "ค",
+          "text": "Tunneling"
+        },
+        {
+          "id": "ง",
+          "text": "Header Translation"
+        },
+        {
+          "id": "จ",
+          "text": "Fragmentation"
+        }
+      ],
+      "correctOptionId": "ก",
+      "answer": "Dual Stack",
+      "explanation": "Dual Stack ให้ระบบใช้ทั้งสองเวอร์ชันได้ในช่วงเปลี่ยนผ่าน",
+      "references": [
+        {
+          "file": "Chapter 20_NetworkLayerIP)AfterMidterm.pdf",
+          "pdfPages": [
+            41,
+            42,
+            43,
+            44
+          ],
+          "pageLabel": "41-44"
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "chapter": "21",
+      "chapterTitle": "Routing Protocols",
+      "topic": "RIP Update",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "Router ได้รับ RIP Advertisement จากเพื่อนบ้านว่า Network X มี Hop Count 3 ค่าใหม่ผ่านเพื่อนบ้านนี้ก่อนเปรียบเทียบกับ Routing Table คือเท่าไร?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "1"
+        },
+        {
+          "id": "ข",
+          "text": "3"
+        },
+        {
+          "id": "ค",
+          "text": "4"
+        },
+        {
+          "id": "ง",
+          "text": "2"
+        },
+        {
+          "id": "จ",
+          "text": "5"
+        }
+      ],
+      "correctOptionId": "ค",
+      "answer": "4",
+      "explanation": "RIP เพิ่ม Hop Count ที่ได้รับอีก 1 ก่อนใช้เปรียบเทียบ",
+      "references": [
+        {
+          "file": "Chapter 21_RoutingProtocol).pdf",
+          "pdfPages": [
+            11,
+            12
+          ],
+          "pageLabel": "11-12"
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "chapter": "21",
+      "chapterTitle": "Routing Protocols",
+      "topic": "RIP New Route",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "RIP พบปลายทางที่ยังไม่มีใน Routing Table และเส้นทางที่ประกาศใช้งานได้ ควรทำอย่างไร?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "ลบ Routing Table ทั้งหมด"
+        },
+        {
+          "id": "ข",
+          "text": "เก็บไว้โดยไม่เพิ่มเส้นทาง"
+        },
+        {
+          "id": "ค",
+          "text": "เลือก Next Hop เดิมของเครือข่ายอื่น"
+        },
+        {
+          "id": "ง",
+          "text": "ส่งข้อมูลไปยัง BGP เท่านั้น"
+        },
+        {
+          "id": "จ",
+          "text": "เพิ่มรายการปลายทางใหม่ผ่านเพื่อนบ้านนั้น"
+        }
+      ],
+      "correctOptionId": "จ",
+      "answer": "เพิ่มรายการปลายทางใหม่ผ่านเพื่อนบ้านนั้น",
+      "explanation": "หากไม่พบ Destination ในตาราง ให้เพิ่มข้อมูลเส้นทางที่ประกาศหลังปรับ Hop Count",
+      "references": [
+        {
+          "file": "Chapter 21_RoutingProtocol).pdf",
+          "pdfPages": [
+            11
+          ],
+          "pageLabel": "11"
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "chapter": "21",
+      "chapterTitle": "Routing Protocols",
+      "topic": "RIP Same Next Hop",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "เส้นทางเดิมไป X ผ่าน Router C มี Hop Count 2 เมื่อ C ประกาศ X ด้วย Hop Count 4 ควรบันทึกค่าใดตาม RIP Updating Algorithm ในสไลด์?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "4 ผ่าน C"
+        },
+        {
+          "id": "ข",
+          "text": "2 ผ่าน C"
+        },
+        {
+          "id": "ค",
+          "text": "5 ผ่าน C"
+        },
+        {
+          "id": "ง",
+          "text": "ลบ X ทันที"
+        },
+        {
+          "id": "จ",
+          "text": "3 ผ่าน C"
+        }
+      ],
+      "correctOptionId": "ค",
+      "answer": "5 ผ่าน C",
+      "explanation": "เมื่อ Next Hop เดิมตรงกับผู้ประกาศ ให้แทนที่ด้วยค่าใหม่หลังบวก 1 แม้เส้นทางจะแพงขึ้น",
+      "references": [
+        {
+          "file": "Chapter 21_RoutingProtocol).pdf",
+          "pdfPages": [
+            11,
+            12
+          ],
+          "pageLabel": "11-12"
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "chapter": "21",
+      "chapterTitle": "Routing Protocols",
+      "topic": "RIP Different Next Hop",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "Routing Table เดิมไป X ผ่าน A มี Hop Count 6 ถ้า B ประกาศ Hop Count 3 ไป X จะเลือกเส้นทางใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "6 ผ่าน A"
+        },
+        {
+          "id": "ข",
+          "text": "3 ผ่าน B"
+        },
+        {
+          "id": "ค",
+          "text": "7 ผ่าน A"
+        },
+        {
+          "id": "ง",
+          "text": "6 ผ่าน B"
+        },
+        {
+          "id": "จ",
+          "text": "4 ผ่าน B"
+        }
+      ],
+      "correctOptionId": "จ",
+      "answer": "4 ผ่าน B",
+      "explanation": "เส้นทางผ่าน B มีค่า 3 + 1 = 4 ซึ่งน้อยกว่า 6 จึงแทนที่เส้นทางเดิม",
+      "references": [
+        {
+          "file": "Chapter 21_RoutingProtocol).pdf",
+          "pdfPages": [
+            11,
+            12
+          ],
+          "pageLabel": "11-12"
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "chapter": "21",
+      "chapterTitle": "Routing Protocols",
+      "topic": "RIP Equal Metric",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "เส้นทางเดิมผ่าน A มี Hop Count 4 เพื่อนบ้าน B ประกาศ Hop Count 3 ไปปลายทางเดียวกัน ตามอัลกอริทึมในสไลด์ (ไม่เพิ่มเส้นทางเท่ากัน) ควรเลือกอะไร?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "เปลี่ยนเป็น 3 ผ่าน B"
+        },
+        {
+          "id": "ข",
+          "text": "ลบเส้นทางเดิม"
+        },
+        {
+          "id": "ค",
+          "text": "เพิ่ม Hop Count เดิมเป็น 5"
+        },
+        {
+          "id": "ง",
+          "text": "คงเส้นทาง 4 ผ่าน A"
+        },
+        {
+          "id": "จ",
+          "text": "เปลี่ยนเป็น 4 ผ่าน B"
+        }
+      ],
+      "correctOptionId": "ง",
+      "answer": "คงเส้นทาง 4 ผ่าน A",
+      "explanation": "เมื่อ Next Hop ต่างกัน จะเปลี่ยนเมื่อ Metric ใหม่ต่ำกว่าเท่านั้น; 3 + 1 = 4 เท่าเดิม",
+      "references": [
+        {
+          "file": "Chapter 21_RoutingProtocol).pdf",
+          "pdfPages": [
+            11,
+            12
+          ],
+          "pageLabel": "11-12"
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "chapter": "21",
+      "chapterTitle": "Routing Protocols",
+      "topic": "OSPF LSA",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "OSPF ใช้ข้อมูลประเภทใดเพื่อประกาศสถานะ Link และ Cost ให้ Router อื่นรับรู้?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "DNS Query"
+        },
+        {
+          "id": "ข",
+          "text": "ARP Reply"
+        },
+        {
+          "id": "ค",
+          "text": "TCP ACK"
+        },
+        {
+          "id": "ง",
+          "text": "ICMP Echo Reply"
+        },
+        {
+          "id": "จ",
+          "text": "LSA"
+        }
+      ],
+      "correctOptionId": "จ",
+      "answer": "LSA",
+      "explanation": "Link-State Advertisement ประกาศสถานะการเชื่อมต่อและข้อมูล Cost",
+      "references": [
+        {
+          "file": "Chapter 21_RoutingProtocol).pdf",
+          "pdfPages": [
+            16,
+            21,
+            22,
+            23
+          ],
+          "pageLabel": "16,21-23"
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "chapter": "21",
+      "chapterTitle": "Routing Protocols",
+      "topic": "OSPF ABR",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "Router ประเภทใดใน OSPF ทำหน้าที่เชื่อม Area และประกาศข้อมูลสรุปเส้นทางระหว่าง Area?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "DNS Resolver"
+        },
+        {
+          "id": "ข",
+          "text": "ABR"
+        },
+        {
+          "id": "ค",
+          "text": "RIP Neighbor"
+        },
+        {
+          "id": "ง",
+          "text": "DR"
+        },
+        {
+          "id": "จ",
+          "text": "ASBR"
+        }
+      ],
+      "correctOptionId": "ข",
+      "answer": "ABR",
+      "explanation": "Area Border Router เชื่อมพื้นที่ OSPF และประกาศ Summary LSA ระหว่าง Area",
+      "references": [
+        {
+          "file": "Chapter 21_RoutingProtocol).pdf",
+          "pdfPages": [
+            25,
+            26
+          ],
+          "pageLabel": "25-26"
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "chapter": "21",
+      "chapterTitle": "Routing Protocols",
+      "topic": "OSPF SPF",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "กำหนด Cost A→B = 2, B→D = 3, A→D = 8 เส้นทางจาก A ไป D ที่มี Cost ต่ำสุดคือข้อใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "A→D, Cost 8"
+        },
+        {
+          "id": "ข",
+          "text": "A→B→D, Cost 3"
+        },
+        {
+          "id": "ค",
+          "text": "A→B→D, Cost 8"
+        },
+        {
+          "id": "ง",
+          "text": "A→B→D, Cost 5"
+        },
+        {
+          "id": "จ",
+          "text": "A→D, Cost 2"
+        }
+      ],
+      "correctOptionId": "ง",
+      "answer": "A→B→D, Cost 5",
+      "explanation": "Dijkstra พิจารณา Cost สะสมต่ำสุด; 2 + 3 = 5 น้อยกว่า 8",
+      "references": [
+        {
+          "file": "Chapter 21_RoutingProtocol).pdf",
+          "pdfPages": [
+            29,
+            30,
+            31
+          ],
+          "pageLabel": "29-31"
+        }
+      ]
+    },
+    {
+      "id": 116,
+      "chapter": "21",
+      "chapterTitle": "Routing Protocols",
+      "topic": "BGP Path Vector",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ในตาราง Path Vector ของ BGP ช่อง Path ใช้บันทึกข้อมูลใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "หมายเลข Port ของผู้รับ"
+        },
+        {
+          "id": "ข",
+          "text": "MAC Address ทุกเครื่องใน LAN"
+        },
+        {
+          "id": "ค",
+          "text": "รายการ DNS Record"
+        },
+        {
+          "id": "ง",
+          "text": "TCP Sequence Number"
+        },
+        {
+          "id": "จ",
+          "text": "ลำดับ AS ที่เส้นทางผ่าน"
+        }
+      ],
+      "correctOptionId": "จ",
+      "answer": "ลำดับ AS ที่เส้นทางผ่าน",
+      "explanation": "Path Vector ระบุลำดับ Autonomous System ของเส้นทาง ไม่ใช่เพียงจำนวน Hop",
+      "references": [
+        {
+          "file": "Chapter 21_RoutingProtocol).pdf",
+          "pdfPages": [
+            35
+          ],
+          "pageLabel": "35"
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "chapter": "22",
+      "chapterTitle": "Transport Protocols",
+      "topic": "TCP Flags SYN",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "TCP ใช้ Flag ใดเพื่อ Synchronize Sequence Number ขณะสร้างการเชื่อมต่อ?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "SYN"
+        },
+        {
+          "id": "ข",
+          "text": "PSH"
+        },
+        {
+          "id": "ค",
+          "text": "RST"
+        },
+        {
+          "id": "ง",
+          "text": "URG"
+        },
+        {
+          "id": "จ",
+          "text": "FIN"
+        }
+      ],
+      "correctOptionId": "ก",
+      "answer": "SYN",
+      "explanation": "SYN ใช้ประสานหมายเลขลำดับในช่วงเริ่มต้น Connection",
+      "references": [
+        {
+          "file": "Chapter 22_TransportProtocol).pdf",
+          "pdfPages": [
+            41,
+            43
+          ],
+          "pageLabel": "41,43"
+        }
+      ]
+    },
+    {
+      "id": 118,
+      "chapter": "22",
+      "chapterTitle": "Transport Protocols",
+      "topic": "TCP Flags FIN",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "TCP Flag ใดใช้แจ้งว่าฝั่งส่งต้องการยุติการส่งข้อมูลของตนอย่างเป็นปกติ?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "RST"
+        },
+        {
+          "id": "ข",
+          "text": "FIN"
+        },
+        {
+          "id": "ค",
+          "text": "URG"
+        },
+        {
+          "id": "ง",
+          "text": "PSH"
+        },
+        {
+          "id": "จ",
+          "text": "SYN"
+        }
+      ],
+      "correctOptionId": "ข",
+      "answer": "FIN",
+      "explanation": "FIN ใช้ปิดการส่งข้อมูลของฝั่งนั้นอย่างเป็นลำดับ",
+      "references": [
+        {
+          "file": "Chapter 22_TransportProtocol).pdf",
+          "pdfPages": [
+            41,
+            47
+          ],
+          "pageLabel": "41,47"
+        }
+      ]
+    },
+    {
+      "id": 119,
+      "chapter": "22",
+      "chapterTitle": "Transport Protocols",
+      "topic": "TCP Flags RST",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "TCP Flag ใดใช้ Reset Connection?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "SYN"
+        },
+        {
+          "id": "ข",
+          "text": "URG"
+        },
+        {
+          "id": "ค",
+          "text": "RST"
+        },
+        {
+          "id": "ง",
+          "text": "PSH"
+        },
+        {
+          "id": "จ",
+          "text": "FIN"
+        }
+      ],
+      "correctOptionId": "ค",
+      "answer": "RST",
+      "explanation": "RST ใช้รีเซ็ตการเชื่อมต่อ ไม่ใช่การปิดปกติด้วย FIN",
+      "references": [
+        {
+          "file": "Chapter 22_TransportProtocol).pdf",
+          "pdfPages": [
+            41
+          ],
+          "pageLabel": "41"
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "chapter": "22",
+      "chapterTitle": "Transport Protocols",
+      "topic": "TCP Flags ACK",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "เมื่อ ACK Flag มีค่า 1 หมายความว่าอะไร?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Acknowledgment Number มีความหมายใช้งานได้"
+        },
+        {
+          "id": "ข",
+          "text": "Urgent Pointer มีความหมายใช้งานได้"
+        },
+        {
+          "id": "ค",
+          "text": "ต้องปิดการเชื่อมต่อ"
+        },
+        {
+          "id": "ง",
+          "text": "ต้องเริ่มการเชื่อมต่อใหม่"
+        },
+        {
+          "id": "จ",
+          "text": "ต้อง Reset การเชื่อมต่อ"
+        }
+      ],
+      "correctOptionId": "ก",
+      "answer": "Acknowledgment Number มีความหมายใช้งานได้",
+      "explanation": "ACK Flag บอกว่า Acknowledgment Field มีผล",
+      "references": [
+        {
+          "file": "Chapter 22_TransportProtocol).pdf",
+          "pdfPages": [
+            41
+          ],
+          "pageLabel": "41"
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "chapter": "22",
+      "chapterTitle": "Transport Protocols",
+      "topic": "TCP Handshake",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "การสร้าง TCP Connection ตามปกติใช้ลำดับใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "SYN → SYN+ACK → ACK"
+        },
+        {
+          "id": "ข",
+          "text": "SYN → FIN → ACK"
+        },
+        {
+          "id": "ค",
+          "text": "SYN → ACK → RST"
+        },
+        {
+          "id": "ง",
+          "text": "FIN → ACK → SYN"
+        },
+        {
+          "id": "จ",
+          "text": "ACK → SYN → FIN"
+        }
+      ],
+      "correctOptionId": "ก",
+      "answer": "SYN → SYN+ACK → ACK",
+      "explanation": "Three-way Handshake เริ่มด้วย SYN ตอบด้วย SYN+ACK และยืนยันด้วย ACK",
+      "references": [
+        {
+          "file": "Chapter 22_TransportProtocol).pdf",
+          "pdfPages": [
+            43,
+            54
+          ],
+          "pageLabel": "43,54"
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "chapter": "22",
+      "chapterTitle": "Transport Protocols",
+      "topic": "TCP Termination",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ลำดับการปิด TCP Connection แบบ 4 ขั้นตอน โดย Client เริ่มปิดและแต่ละขั้นส่งแยกกันคืออะไร?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "FIN → SYN → ACK → FIN"
+        },
+        {
+          "id": "ข",
+          "text": "SYN → ACK → FIN → ACK"
+        },
+        {
+          "id": "ค",
+          "text": "ACK → FIN → SYN → ACK"
+        },
+        {
+          "id": "ง",
+          "text": "RST → SYN → FIN → ACK"
+        },
+        {
+          "id": "จ",
+          "text": "FIN → ACK → FIN → ACK"
+        }
+      ],
+      "correctOptionId": "จ",
+      "answer": "FIN → ACK → FIN → ACK",
+      "explanation": "แต่ละฝั่งส่ง FIN เพื่อปิดทิศทางการส่งของตน และอีกฝั่งตอบ ACK",
+      "references": [
+        {
+          "file": "Chapter 22_TransportProtocol).pdf",
+          "pdfPages": [
+            47,
+            55,
+            56
+          ],
+          "pageLabel": "47,55-56"
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "chapter": "22",
+      "chapterTitle": "Transport Protocols",
+      "topic": "TCP LISTEN",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "TCP Server ที่กำลังรอ Client ขอสร้าง Connection อยู่ใน State ใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "FIN-WAIT-1"
+        },
+        {
+          "id": "ข",
+          "text": "LISTEN"
+        },
+        {
+          "id": "ค",
+          "text": "CLOSED"
+        },
+        {
+          "id": "ง",
+          "text": "TIME-WAIT"
+        },
+        {
+          "id": "จ",
+          "text": "LAST-ACK"
+        }
+      ],
+      "correctOptionId": "ข",
+      "answer": "LISTEN",
+      "explanation": "LISTEN คือสถานะรอคำขอ SYN",
+      "references": [
+        {
+          "file": "Chapter 22_TransportProtocol).pdf",
+          "pdfPages": [
+            51,
+            54
+          ],
+          "pageLabel": "51,54"
+        }
+      ]
+    },
+    {
+      "id": 124,
+      "chapter": "22",
+      "chapterTitle": "Transport Protocols",
+      "topic": "TCP ESTABLISHED",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "เมื่อ TCP Handshake สำเร็จและทั้งสองฝั่งพร้อมรับส่งข้อมูล สถานะปกติคืออะไร?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "TIME-WAIT"
+        },
+        {
+          "id": "ข",
+          "text": "SYN-RCVD"
+        },
+        {
+          "id": "ค",
+          "text": "ESTABLISHED"
+        },
+        {
+          "id": "ง",
+          "text": "SYN-SENT"
+        },
+        {
+          "id": "จ",
+          "text": "CLOSE-WAIT"
+        }
+      ],
+      "correctOptionId": "ค",
+      "answer": "ESTABLISHED",
+      "explanation": "ESTABLISHED คือสถานะที่สร้าง Connection สำเร็จแล้ว",
+      "references": [
+        {
+          "file": "Chapter 22_TransportProtocol).pdf",
+          "pdfPages": [
+            51,
+            53,
+            54
+          ],
+          "pageLabel": "51,53-54"
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "chapter": "22",
+      "chapterTitle": "Transport Protocols",
+      "topic": "TCP CLOSE-WAIT",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "Server รับ FIN และตอบ ACK แล้ว แต่ Application ยังไม่สั่งปิดฝั่งตน สถานะคืออะไร?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "FIN-WAIT-1"
+        },
+        {
+          "id": "ข",
+          "text": "SYN-SENT"
+        },
+        {
+          "id": "ค",
+          "text": "LAST-ACK"
+        },
+        {
+          "id": "ง",
+          "text": "CLOSE-WAIT"
+        },
+        {
+          "id": "จ",
+          "text": "FIN-WAIT-2"
+        }
+      ],
+      "correctOptionId": "ง",
+      "answer": "CLOSE-WAIT",
+      "explanation": "CLOSE-WAIT รอ Application ฝั่งที่รับ FIN ปิดการส่งของตัวเอง",
+      "references": [
+        {
+          "file": "Chapter 22_TransportProtocol).pdf",
+          "pdfPages": [
+            51,
+            56
+          ],
+          "pageLabel": "51,56"
+        }
+      ]
+    },
+    {
+      "id": 126,
+      "chapter": "22",
+      "chapterTitle": "Transport Protocols",
+      "topic": "TCP TIME-WAIT Calculation",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ถ้ากำหนด MSL = 45 วินาที ตามแบบจำลอง 2 × MSL ค่า TIME-WAIT เท่ากับเท่าใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "90 วินาที"
+        },
+        {
+          "id": "ข",
+          "text": "180 วินาที"
+        },
+        {
+          "id": "ค",
+          "text": "22.5 วินาที"
+        },
+        {
+          "id": "ง",
+          "text": "45 วินาที"
+        },
+        {
+          "id": "จ",
+          "text": "135 วินาที"
+        }
+      ],
+      "correctOptionId": "ก",
+      "answer": "90 วินาที",
+      "explanation": "TIME-WAIT ตามหลักในสไลด์เท่ากับ 2 × 45 = 90 วินาที",
+      "references": [
+        {
+          "file": "Chapter 22_TransportProtocol).pdf",
+          "pdfPages": [
+            58,
+            59,
+            60,
+            61
+          ],
+          "pageLabel": "58-61"
+        }
+      ]
+    },
+    {
+      "id": 127,
+      "chapter": "22",
+      "chapterTitle": "Transport Protocols",
+      "topic": "TCP TIME-WAIT Purpose",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "เหตุผลสำคัญของการอยู่ใน TIME-WAIT หลังส่ง ACK สุดท้ายคืออะไร?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "คงการส่งข้อมูล Application ต่อไป"
+        },
+        {
+          "id": "ข",
+          "text": "เพิ่มขนาด TCP Header"
+        },
+        {
+          "id": "ค",
+          "text": "รองรับ FIN ที่ส่งซ้ำและให้ Segment เก่าหมดอายุ"
+        },
+        {
+          "id": "ง",
+          "text": "รอรับ SYN ใหม่จาก Connection เดิม"
+        },
+        {
+          "id": "จ",
+          "text": "เปลี่ยน Connection เป็น UDP"
+        }
+      ],
+      "correctOptionId": "ค",
+      "answer": "รองรับ FIN ที่ส่งซ้ำและให้ Segment เก่าหมดอายุ",
+      "explanation": "TIME-WAIT ช่วยตอบ ACK ซ้ำหาก FIN ถูกส่งอีก และลดผลกระทบจาก Segment เก่าตกค้าง",
+      "references": [
+        {
+          "file": "Chapter 22_TransportProtocol).pdf",
+          "pdfPages": [
+            58,
+            59
+          ],
+          "pageLabel": "58-59"
+        }
+      ]
+    },
+    {
+      "id": 128,
+      "chapter": "22",
+      "chapterTitle": "Transport Protocols",
+      "topic": "TCP ACK Calculation",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ได้รับ TCP Segment ที่ SEQ = 2001 ยาว 300 bytes ครบตามลำดับ ไม่มี SYN/FIN และไม่มีช่องว่าง ค่า ACK ถัดไปคืออะไร?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "2300"
+        },
+        {
+          "id": "ข",
+          "text": "2001"
+        },
+        {
+          "id": "ค",
+          "text": "2301"
+        },
+        {
+          "id": "ง",
+          "text": "2601"
+        },
+        {
+          "id": "จ",
+          "text": "2002"
+        }
+      ],
+      "correctOptionId": "ค",
+      "answer": "2301",
+      "explanation": "ACK ระบุหมายเลขไบต์ถัดไปที่คาดหวัง: 2001 + 300 = 2301",
+      "references": [
+        {
+          "file": "Chapter 22_TransportProtocol).pdf",
+          "pdfPages": [
+            64,
+            70
+          ],
+          "pageLabel": "64,70"
+        }
+      ]
+    },
+    {
+      "id": 129,
+      "chapter": "22",
+      "chapterTitle": "Transport Protocols",
+      "topic": "TCP Cumulative ACK",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "เมื่อได้รับ ACK = 1801 ใน TCP แบบสะสม และข้อมูลเริ่มที่ SEQ 1201 หมายถึงได้รับข้อมูลต่อเนื่องถึงไบต์ใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "1601"
+        },
+        {
+          "id": "ข",
+          "text": "1802"
+        },
+        {
+          "id": "ค",
+          "text": "1800"
+        },
+        {
+          "id": "ง",
+          "text": "1201"
+        },
+        {
+          "id": "จ",
+          "text": "1801"
+        }
+      ],
+      "correctOptionId": "ค",
+      "answer": "1800",
+      "explanation": "ACK 1801 หมายถึงคาดหวังไบต์ 1801 จึงได้รับถึง 1800 แล้ว",
+      "references": [
+        {
+          "file": "Chapter 22_TransportProtocol).pdf",
+          "pdfPages": [
+            64,
+            67,
+            70
+          ],
+          "pageLabel": "64,67,70"
+        }
+      ]
+    },
+    {
+      "id": 130,
+      "chapter": "22",
+      "chapterTitle": "Transport Protocols",
+      "topic": "TCP Lost Segment",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "เมื่อ Segment สูญหายและไม่มี ACK ครอบคลุมข้อมูลนั้นจน Retransmission Timer หมด ผู้ส่งควรทำอย่างไร?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "ส่ง Segment ที่ยังไม่ได้รับการยืนยันซ้ำ"
+        },
+        {
+          "id": "ข",
+          "text": "ข้าม Sequence Number ที่ขาดถาวร"
+        },
+        {
+          "id": "ค",
+          "text": "เปลี่ยนไปใช้ UDP"
+        },
+        {
+          "id": "ง",
+          "text": "เพิ่ม ACK Number เองโดยไม่ส่งข้อมูล"
+        },
+        {
+          "id": "จ",
+          "text": "ปิด Connection ทุกครั้ง"
+        }
+      ],
+      "correctOptionId": "ก",
+      "answer": "ส่ง Segment ที่ยังไม่ได้รับการยืนยันซ้ำ",
+      "explanation": "Retransmission ช่วยให้ข้อมูลที่สูญหายได้รับการส่งอีกครั้ง",
+      "references": [
+        {
+          "file": "Chapter 22_TransportProtocol).pdf",
+          "pdfPages": [
+            63,
+            64,
+            65,
+            66,
+            67
+          ],
+          "pageLabel": "63-67"
+        }
+      ]
+    },
+    {
+      "id": 131,
+      "chapter": "22",
+      "chapterTitle": "Transport Protocols",
+      "topic": "TCP Lost ACK",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ACK 1601 สูญหาย แต่ ACK 1801 มาถึงผู้ส่งก่อน RTO และครอบคลุมข้อมูลทั้งหมดที่ส่งไป ต้องส่งข้อมูลเดิมซ้ำเพราะ ACK 1601 หายหรือไม่?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "ต้อง เพราะ ACK แต่ละฉบับยืนยันแยกจากกันเสมอ"
+        },
+        {
+          "id": "ข",
+          "text": "ต้องส่งเฉพาะ ACK 1601 จากฝั่งผู้ส่ง"
+        },
+        {
+          "id": "ค",
+          "text": "ต้องเริ่ม Handshake ใหม่"
+        },
+        {
+          "id": "ง",
+          "text": "ต้องส่ง FIN ก่อน"
+        },
+        {
+          "id": "จ",
+          "text": "ไม่ต้อง เพราะ Cumulative ACK ยืนยันแทนได้"
+        }
+      ],
+      "correctOptionId": "จ",
+      "answer": "ไม่ต้อง เพราะ Cumulative ACK ยืนยันแทนได้",
+      "explanation": "ACK 1801 ยืนยันข้อมูลต่อเนื่องก่อนหน้าได้ทั้งหมด จึงไม่ต้องส่งซ้ำเพราะ ACK เก่าหาย",
+      "references": [
+        {
+          "file": "Chapter 22_TransportProtocol).pdf",
+          "pdfPages": [
+            69,
+            70,
+            71,
+            72,
+            73
+          ],
+          "pageLabel": "69-73"
+        }
+      ]
+    },
+    {
+      "id": 132,
+      "chapter": "24",
+      "chapterTitle": "Client-Server and Socket Interface",
+      "topic": "Client-Server Roles",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ใน Client-Server Model โดยทั่วไปฝ่ายใดเริ่มส่ง Request เพื่อขอบริการ?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Switch"
+        },
+        {
+          "id": "ข",
+          "text": "Server"
+        },
+        {
+          "id": "ค",
+          "text": "Router"
+        },
+        {
+          "id": "ง",
+          "text": "Client"
+        },
+        {
+          "id": "จ",
+          "text": "Gateway"
+        }
+      ],
+      "correctOptionId": "ง",
+      "answer": "Client",
+      "explanation": "Client ร้องขอบริการ ส่วน Server ประมวลผลและตอบกลับ",
+      "references": [
+        {
+          "file": "Chapter 24_ClientServer).pdf",
+          "pdfPages": [
+            2,
+            6,
+            7
+          ],
+          "pageLabel": "2,6-7"
+        }
+      ]
+    },
+    {
+      "id": 133,
+      "chapter": "24",
+      "chapterTitle": "Client-Server and Socket Interface",
+      "topic": "Iterative Server",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "Iterative Server ตามแบบจำลองในสไลด์มีลักษณะสำคัญอย่างไร?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "ทำงานได้เฉพาะ Raw Socket"
+        },
+        {
+          "id": "ข",
+          "text": "รับได้เพียง Client เดียวตลอดอายุระบบ"
+        },
+        {
+          "id": "ค",
+          "text": "จัดการหนึ่ง Request ในแต่ละครั้ง"
+        },
+        {
+          "id": "ง",
+          "text": "สร้าง Child Server ต่อทุก Request เสมอ"
+        },
+        {
+          "id": "จ",
+          "text": "ส่ง Request ไปยัง Client ก่อนเสมอ"
+        }
+      ],
+      "correctOptionId": "ค",
+      "answer": "จัดการหนึ่ง Request ในแต่ละครั้ง",
+      "explanation": "Iterative Server รองรับหลาย Client ได้ แต่จัดการคำขอทีละรายการ",
+      "references": [
+        {
+          "file": "Chapter 24_ClientServer).pdf",
+          "pdfPages": [
+            8,
+            13
+          ],
+          "pageLabel": "8,13"
+        }
+      ]
+    },
+    {
+      "id": 134,
+      "chapter": "24",
+      "chapterTitle": "Client-Server and Socket Interface",
+      "topic": "Concurrent Server",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ข้อใดอธิบาย Concurrent Server ตามแบบจำลองในสไลด์ได้ดีที่สุด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "ไม่มีการใช้ Socket"
+        },
+        {
+          "id": "ข",
+          "text": "สามารถให้บริการหลาย Client พร้อมกัน"
+        },
+        {
+          "id": "ค",
+          "text": "ไม่สามารถสร้าง Connection ได้"
+        },
+        {
+          "id": "ง",
+          "text": "ประมวลผลได้เฉพาะหนึ่ง Request จนเสร็จ"
+        },
+        {
+          "id": "จ",
+          "text": "จำกัดให้มี Client เพียงรายเดียวตลอดเวลา"
+        }
+      ],
+      "correctOptionId": "ข",
+      "answer": "สามารถให้บริการหลาย Client พร้อมกัน",
+      "explanation": "Concurrent Server ใช้กลไกประมวลผลหลายงาน เช่น Parent/Child Server ในภาพ",
+      "references": [
+        {
+          "file": "Chapter 24_ClientServer).pdf",
+          "pdfPages": [
+            9,
+            14
+          ],
+          "pageLabel": "9,14"
+        }
+      ]
+    },
+    {
+      "id": 135,
+      "chapter": "24",
+      "chapterTitle": "Client-Server and Socket Interface",
+      "topic": "Socket Structure",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "องค์ประกอบใดอยู่ใน Socket Structure ตาม Figure 24.5?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "MAC Source และ EtherType"
+        },
+        {
+          "id": "ข",
+          "text": "Local Socket Address และ Remote Socket Address"
+        },
+        {
+          "id": "ค",
+          "text": "HTTP Method และ Status Code"
+        },
+        {
+          "id": "ง",
+          "text": "DNS Root และ TLD"
+        },
+        {
+          "id": "จ",
+          "text": "MTU และ Fragment Offset"
+        }
+      ],
+      "correctOptionId": "ข",
+      "answer": "Local Socket Address และ Remote Socket Address",
+      "explanation": "Socket Structure มี Family, Type, Protocol และ Local/Remote Socket Address",
+      "references": [
+        {
+          "file": "Chapter 24_ClientServer).pdf",
+          "pdfPages": [
+            11
+          ],
+          "pageLabel": "11"
+        }
+      ]
+    },
+    {
+      "id": 136,
+      "chapter": "24",
+      "chapterTitle": "Client-Server and Socket Interface",
+      "topic": "Stream Socket",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "Socket Interface ประเภทใดสัมพันธ์กับ TCP ตาม Figure 24.6?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "DNS Socket"
+        },
+        {
+          "id": "ข",
+          "text": "Datagram Socket"
+        },
+        {
+          "id": "ค",
+          "text": "Raw Socket"
+        },
+        {
+          "id": "ง",
+          "text": "ARP Socket"
+        },
+        {
+          "id": "จ",
+          "text": "Stream Socket"
+        }
+      ],
+      "correctOptionId": "จ",
+      "answer": "Stream Socket",
+      "explanation": "Stream Socket ใช้บริการ TCP ซึ่งส่งข้อมูลเป็น Byte Stream",
+      "references": [
+        {
+          "file": "Chapter 24_ClientServer).pdf",
+          "pdfPages": [
+            12
+          ],
+          "pageLabel": "12"
+        }
+      ]
+    },
+    {
+      "id": 137,
+      "chapter": "24",
+      "chapterTitle": "Client-Server and Socket Interface",
+      "topic": "Datagram Socket",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "Socket Interface ประเภทใดสัมพันธ์กับ UDP ตาม Figure 24.6?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "HTTP Socket"
+        },
+        {
+          "id": "ข",
+          "text": "Raw Socket"
+        },
+        {
+          "id": "ค",
+          "text": "Stream Socket"
+        },
+        {
+          "id": "ง",
+          "text": "TCP Socket"
+        },
+        {
+          "id": "จ",
+          "text": "Datagram Socket"
+        }
+      ],
+      "correctOptionId": "จ",
+      "answer": "Datagram Socket",
+      "explanation": "Datagram Socket ใช้บริการ UDP แบบ Datagram",
+      "references": [
+        {
+          "file": "Chapter 24_ClientServer).pdf",
+          "pdfPages": [
+            12
+          ],
+          "pageLabel": "12"
+        }
+      ]
+    },
+    {
+      "id": 138,
+      "chapter": "24",
+      "chapterTitle": "Client-Server and Socket Interface",
+      "topic": "Raw Socket",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "Raw Socket ในแผนภาพ Figure 24.6 ติดต่อกับโปรโตคอลใดโดยตรงใน Network Layer?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "HTTP"
+        },
+        {
+          "id": "ข",
+          "text": "IP"
+        },
+        {
+          "id": "ค",
+          "text": "SMTP"
+        },
+        {
+          "id": "ง",
+          "text": "UDP"
+        },
+        {
+          "id": "จ",
+          "text": "TCP"
+        }
+      ],
+      "correctOptionId": "ข",
+      "answer": "IP",
+      "explanation": "Raw Socket ในแผนภาพเชื่อม Application กับ IP โดยไม่ผ่าน TCP หรือ UDP",
+      "references": [
+        {
+          "file": "Chapter 24_ClientServer).pdf",
+          "pdfPages": [
+            12
+          ],
+          "pageLabel": "12"
+        }
+      ]
+    },
+    {
+      "id": 139,
+      "chapter": "24",
+      "chapterTitle": "Client-Server and Socket Interface",
+      "topic": "Server Bind",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ใน Workflow ของ Server หลังสร้าง Socket แล้วใช้ขั้นตอนใดเพื่อผูก Socket กับ Local Address?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Destroy"
+        },
+        {
+          "id": "ข",
+          "text": "Connect"
+        },
+        {
+          "id": "ค",
+          "text": "Bind"
+        },
+        {
+          "id": "ง",
+          "text": "Read"
+        },
+        {
+          "id": "จ",
+          "text": "Write"
+        }
+      ],
+      "correctOptionId": "ค",
+      "answer": "Bind",
+      "explanation": "Bind กำหนด Local Endpoint ให้ Socket ของ Server",
+      "references": [
+        {
+          "file": "Chapter 24_ClientServer).pdf",
+          "pdfPages": [
+            13,
+            14
+          ],
+          "pageLabel": "13-14"
+        }
+      ]
+    },
+    {
+      "id": 140,
+      "chapter": "24",
+      "chapterTitle": "Client-Server and Socket Interface",
+      "topic": "Server Listen",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ใน Connection-Oriented Server หลัง Bind แล้ว ขั้นตอนใดใช้เตรียมรอการเชื่อมต่อจาก Client?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Listen"
+        },
+        {
+          "id": "ข",
+          "text": "Destroy"
+        },
+        {
+          "id": "ค",
+          "text": "Connect"
+        },
+        {
+          "id": "ง",
+          "text": "Send Response"
+        },
+        {
+          "id": "จ",
+          "text": "Write"
+        }
+      ],
+      "correctOptionId": "ก",
+      "answer": "Listen",
+      "explanation": "Listen ทำให้ Server รอคำขอสร้าง Connection",
+      "references": [
+        {
+          "file": "Chapter 24_ClientServer).pdf",
+          "pdfPages": [
+            14
+          ],
+          "pageLabel": "14"
+        }
+      ]
+    },
+    {
+      "id": 141,
+      "chapter": "24",
+      "chapterTitle": "Client-Server and Socket Interface",
+      "topic": "Client Connect",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ใน Connection-Oriented Client หลังสร้าง Socket แล้วทำอะไรเพื่อเริ่มเชื่อมต่อ Server?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Bind Server Socket"
+        },
+        {
+          "id": "ข",
+          "text": "Listen for a Client"
+        },
+        {
+          "id": "ค",
+          "text": "Connect to Server"
+        },
+        {
+          "id": "ง",
+          "text": "Send FIN ก่อนเชื่อมต่อ"
+        },
+        {
+          "id": "จ",
+          "text": "Create a Child Server"
+        }
+      ],
+      "correctOptionId": "ค",
+      "answer": "Connect to Server",
+      "explanation": "Client เรียก Connect เพื่อเริ่ม Connection กับ Server",
+      "references": [
+        {
+          "file": "Chapter 24_ClientServer).pdf",
+          "pdfPages": [
+            14
+          ],
+          "pageLabel": "14"
+        }
+      ]
+    },
+    {
+      "id": 142,
+      "chapter": "25",
+      "chapterTitle": "Domain Name System",
+      "topic": "DNS Transport",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "DNS แบบดั้งเดิมตามสไลด์สามารถใช้ Transport Protocol ใดและ Well-known Port เท่าใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "UDP หรือ TCP, Port 25"
+        },
+        {
+          "id": "ข",
+          "text": "UDP เท่านั้น, Port 53"
+        },
+        {
+          "id": "ค",
+          "text": "TCP เท่านั้น, Port 21"
+        },
+        {
+          "id": "ง",
+          "text": "UDP หรือ TCP, Port 53"
+        },
+        {
+          "id": "จ",
+          "text": "TCP เท่านั้น, Port 80"
+        }
+      ],
+      "correctOptionId": "ง",
+      "answer": "UDP หรือ TCP, Port 53",
+      "explanation": "DNS สามารถใช้ทั้ง UDP และ TCP บน Port 53",
+      "references": [
+        {
+          "file": "Chapter 25_DNS).pdf",
+          "pdfPages": [
+            45
+          ],
+          "pageLabel": "45"
+        }
+      ]
+    },
+    {
+      "id": 143,
+      "chapter": "25",
+      "chapterTitle": "Domain Name System",
+      "topic": "DNS Header",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "DNS Message มี Header ขนาดกี่ bytes ตามแผนภาพ?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "20 bytes"
+        },
+        {
+          "id": "ข",
+          "text": "8 bytes"
+        },
+        {
+          "id": "ค",
+          "text": "12 bytes"
+        },
+        {
+          "id": "ง",
+          "text": "16 bytes"
+        },
+        {
+          "id": "จ",
+          "text": "32 bytes"
+        }
+      ],
+      "correctOptionId": "ค",
+      "answer": "12 bytes",
+      "explanation": "DNS Header มีขนาด 12 bytes และเก็บ ID, Flags และจำนวนรายการแต่ละ Section",
+      "references": [
+        {
+          "file": "Chapter 25_DNS).pdf",
+          "pdfPages": [
+            12,
+            13,
+            44
+          ],
+          "pageLabel": "12-13,44"
+        }
+      ]
+    },
+    {
+      "id": 144,
+      "chapter": "25",
+      "chapterTitle": "Domain Name System",
+      "topic": "DNS Question",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "DNS Message Section ใดใช้ระบุชื่อที่ถามและชนิด Record ที่ต้องการ?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Authoritative Section"
+        },
+        {
+          "id": "ข",
+          "text": "Question Section"
+        },
+        {
+          "id": "ค",
+          "text": "Header"
+        },
+        {
+          "id": "ง",
+          "text": "Answer Section"
+        },
+        {
+          "id": "จ",
+          "text": "Additional Information Section"
+        }
+      ],
+      "correctOptionId": "ข",
+      "answer": "Question Section",
+      "explanation": "Question Section มี QNAME, QTYPE และ QCLASS",
+      "references": [
+        {
+          "file": "Chapter 25_DNS).pdf",
+          "pdfPages": [
+            12,
+            13
+          ],
+          "pageLabel": "12-13"
+        }
+      ]
+    },
+    {
+      "id": 145,
+      "chapter": "25",
+      "chapterTitle": "Domain Name System",
+      "topic": "DNS Additional",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "DNS Message Section ใดสามารถบรรจุ IP Address ของ Name Server ที่เกี่ยวข้องเพื่อช่วยการค้นหาต่อ?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Answer Section เท่านั้น"
+        },
+        {
+          "id": "ข",
+          "text": "Authority Section เท่านั้น"
+        },
+        {
+          "id": "ค",
+          "text": "Additional Information Section"
+        },
+        {
+          "id": "ง",
+          "text": "Question Section"
+        },
+        {
+          "id": "จ",
+          "text": "Header"
+        }
+      ],
+      "correctOptionId": "ค",
+      "answer": "Additional Information Section",
+      "explanation": "Additional Section ให้ข้อมูลประกอบ เช่น A/AAAA ของ Name Server ที่เกี่ยวข้อง",
+      "references": [
+        {
+          "file": "Chapter 25_DNS).pdf",
+          "pdfPages": [
+            12,
+            13
+          ],
+          "pageLabel": "12-13"
+        }
+      ]
+    },
+    {
+      "id": 146,
+      "chapter": "25",
+      "chapterTitle": "Domain Name System",
+      "topic": "DNS Secondary",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "Secondary DNS Server โหลดข้อมูล Zone จากที่ใดตามแบบจำลองในสไลด์?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "ARP Cache"
+        },
+        {
+          "id": "ข",
+          "text": "Primary DNS Server"
+        },
+        {
+          "id": "ค",
+          "text": "Mail User Agent"
+        },
+        {
+          "id": "ง",
+          "text": "Client Browser"
+        },
+        {
+          "id": "จ",
+          "text": "FTP Control Connection"
+        }
+      ],
+      "correctOptionId": "ข",
+      "answer": "Primary DNS Server",
+      "explanation": "Secondary Server รับข้อมูล Zone จาก Primary เพื่อสำรองและให้บริการ DNS",
+      "references": [
+        {
+          "file": "Chapter 25_DNS).pdf",
+          "pdfPages": [
+            24
+          ],
+          "pageLabel": "24"
+        }
+      ]
+    },
+    {
+      "id": 147,
+      "chapter": "25",
+      "chapterTitle": "Domain Name System",
+      "topic": "DNS Caching",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ประโยชน์ของ DNS Caching คือข้อใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "ทำให้ HTTP ไม่ต้องใช้ Transport Layer"
+        },
+        {
+          "id": "ข",
+          "text": "บังคับให้ทุก Query ใช้ TCP"
+        },
+        {
+          "id": "ค",
+          "text": "แทนที่ DNS Server ทั้งหมด"
+        },
+        {
+          "id": "ง",
+          "text": "ลดการสอบถาม DNS ซ้ำและลดเวลาค้นหาขณะที่ Cache ยังใช้ได้"
+        },
+        {
+          "id": "จ",
+          "text": "ทำให้ทุก Domain มี IP คงที่"
+        }
+      ],
+      "correctOptionId": "ง",
+      "answer": "ลดการสอบถาม DNS ซ้ำและลดเวลาค้นหาขณะที่ Cache ยังใช้ได้",
+      "explanation": "Caching เก็บผลการค้นหาชั่วคราวเพื่อใช้ซ้ำ ลดการสอบถามและความล่าช้า",
+      "references": [
+        {
+          "file": "Chapter 25_DNS).pdf",
+          "pdfPages": [
+            37
+          ],
+          "pageLabel": "37"
+        }
+      ]
+    },
+    {
+      "id": 148,
+      "chapter": "26",
+      "chapterTitle": "SMTP and FTP",
+      "topic": "Email Envelope",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ในโครงสร้าง E-mail ตาม Figure 26.1 ข้อมูล MAIL FROM และ RCPT TO อยู่ในส่วนใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Attachment"
+        },
+        {
+          "id": "ข",
+          "text": "Subject"
+        },
+        {
+          "id": "ค",
+          "text": "Envelope"
+        },
+        {
+          "id": "ง",
+          "text": "Body"
+        },
+        {
+          "id": "จ",
+          "text": "MIME Content-Type"
+        }
+      ],
+      "correctOptionId": "ค",
+      "answer": "Envelope",
+      "explanation": "Envelope คือข้อมูลที่ใช้ในการนำส่ง เช่น MAIL FROM และ RCPT TO",
+      "references": [
+        {
+          "file": "Chapter 26_SMT-FTPFinal).pdf",
+          "pdfPages": [
+            4,
+            5
+          ],
+          "pageLabel": "4-5"
+        }
+      ]
+    },
+    {
+      "id": 149,
+      "chapter": "26",
+      "chapterTitle": "SMTP and FTP",
+      "topic": "Email Address",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "สำหรับ user@csu.edu ส่วนใดคือ Local Part?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "user@csu.edu ทั้งหมด"
+        },
+        {
+          "id": "ข",
+          "text": "edu"
+        },
+        {
+          "id": "ค",
+          "text": "csu.edu"
+        },
+        {
+          "id": "ง",
+          "text": "user"
+        },
+        {
+          "id": "จ",
+          "text": "@csu.edu"
+        }
+      ],
+      "correctOptionId": "ง",
+      "answer": "user",
+      "explanation": "Local Part อยู่ก่อน @ ส่วน Domain Name อยู่หลัง @",
+      "references": [
+        {
+          "file": "Chapter 26_SMT-FTPFinal).pdf",
+          "pdfPages": [
+            6
+          ],
+          "pageLabel": "6"
+        }
+      ]
+    },
+    {
+      "id": 150,
+      "chapter": "26",
+      "chapterTitle": "SMTP and FTP",
+      "topic": "MIME Content-Type",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "MIME Header ใดระบุชนิดและชนิดย่อยของข้อมูล เช่น image/jpeg?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Content-Description"
+        },
+        {
+          "id": "ข",
+          "text": "Content-ID"
+        },
+        {
+          "id": "ค",
+          "text": "Content-Transfer-Encoding"
+        },
+        {
+          "id": "ง",
+          "text": "Content-Type"
+        },
+        {
+          "id": "จ",
+          "text": "MIME-Version"
+        }
+      ],
+      "correctOptionId": "ง",
+      "answer": "Content-Type",
+      "explanation": "Content-Type ระบุ Media Type และ Subtype ของเนื้อหา",
+      "references": [
+        {
+          "file": "Chapter 26_SMT-FTPFinal).pdf",
+          "pdfPages": [
+            15,
+            16
+          ],
+          "pageLabel": "15-16"
+        }
+      ]
+    },
+    {
+      "id": 151,
+      "chapter": "26",
+      "chapterTitle": "SMTP and FTP",
+      "topic": "Email Protocol Roles",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ถ้าต้องการให้ผู้ใช้เปิดและจัดการจดหมายบน Mail Server โดยซิงก์สถานะระหว่างหลายอุปกรณ์ โปรโตคอลใดเหมาะสมตามหน้าที่?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "IMAP"
+        },
+        {
+          "id": "ข",
+          "text": "SMTP"
+        },
+        {
+          "id": "ค",
+          "text": "ARP"
+        },
+        {
+          "id": "ง",
+          "text": "RIP"
+        },
+        {
+          "id": "จ",
+          "text": "FTP"
+        }
+      ],
+      "correctOptionId": "ก",
+      "answer": "IMAP",
+      "explanation": "IMAP ใช้เข้าถึงและจัดการจดหมายบน Server; SMTP ใช้ส่งจดหมาย",
+      "references": [
+        {
+          "file": "Chapter 26_SMT-FTPFinal).pdf",
+          "pdfPages": [
+            3,
+            11
+          ],
+          "pageLabel": "3,11"
+        }
+      ]
+    },
+    {
+      "id": 152,
+      "chapter": "26",
+      "chapterTitle": "SMTP and FTP",
+      "topic": "MTA Workflow",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ในระบบ E-mail ส่วนใดทำหน้าที่รับส่งจดหมายระหว่าง Mail Server?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "DNS Resolver"
+        },
+        {
+          "id": "ข",
+          "text": "FTP Data Process"
+        },
+        {
+          "id": "ค",
+          "text": "MTA"
+        },
+        {
+          "id": "ง",
+          "text": "HTTP Browser"
+        },
+        {
+          "id": "จ",
+          "text": "UA"
+        }
+      ],
+      "correctOptionId": "ค",
+      "answer": "MTA",
+      "explanation": "Mail Transfer Agent รับและส่งต่อข้อความระหว่างระบบจดหมาย",
+      "references": [
+        {
+          "file": "Chapter 26_SMT-FTPFinal).pdf",
+          "pdfPages": [
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "pageLabel": "18-22"
+        }
+      ]
+    },
+    {
+      "id": 153,
+      "chapter": "26",
+      "chapterTitle": "SMTP and FTP",
+      "topic": "FTP Control Port",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "FTP Control Connection ใช้ Well-known Port ใดที่ Server?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "20"
+        },
+        {
+          "id": "ข",
+          "text": "80"
+        },
+        {
+          "id": "ค",
+          "text": "25"
+        },
+        {
+          "id": "ง",
+          "text": "21"
+        },
+        {
+          "id": "จ",
+          "text": "53"
+        }
+      ],
+      "correctOptionId": "ง",
+      "answer": "21",
+      "explanation": "FTP ใช้ TCP Port 21 สำหรับ Control Connection",
+      "references": [
+        {
+          "file": "Chapter 26_SMT-FTPFinal).pdf",
+          "pdfPages": [
+            26,
+            27,
+            28,
+            29,
+            30
+          ],
+          "pageLabel": "26-30"
+        }
+      ]
+    },
+    {
+      "id": 154,
+      "chapter": "26",
+      "chapterTitle": "SMTP and FTP",
+      "topic": "FTP Active Data Port",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ตามแบบจำลอง FTP แบบ Active ในสไลด์ Server ใช้ Port ใดเป็นพอร์ตต้นทางของ Data Connection แบบดั้งเดิม?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "110"
+        },
+        {
+          "id": "ข",
+          "text": "20"
+        },
+        {
+          "id": "ค",
+          "text": "21"
+        },
+        {
+          "id": "ง",
+          "text": "25"
+        },
+        {
+          "id": "จ",
+          "text": "23"
+        }
+      ],
+      "correctOptionId": "ข",
+      "answer": "20",
+      "explanation": "Port 20 ใช้กับ Data Connection ใน Active FTP; Passive FTP ใช้พอร์ตข้อมูลอื่นได้",
+      "references": [
+        {
+          "file": "Chapter 26_SMT-FTPFinal).pdf",
+          "pdfPages": [
+            26,
+            27
+          ],
+          "pageLabel": "26-27"
+        }
+      ]
+    },
+    {
+      "id": 155,
+      "chapter": "26",
+      "chapterTitle": "SMTP and FTP",
+      "topic": "FTP Two Connections",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "เหตุใด FTP จึงแยก Control Connection ออกจาก Data Connection?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "แยกคำสั่ง/ผลตอบกลับออกจากการถ่ายโอนไฟล์หรือรายการไฟล์"
+        },
+        {
+          "id": "ข",
+          "text": "เพื่อให้ FTP ไม่ต้องมีการเชื่อมต่อ TCP"
+        },
+        {
+          "id": "ค",
+          "text": "ให้ทั้งสอง Connection ขนส่งไฟล์เดียวกันพร้อมกันเสมอ"
+        },
+        {
+          "id": "ง",
+          "text": "ให้ Control ใช้ UDP และ Data ใช้ TCP"
+        },
+        {
+          "id": "จ",
+          "text": "ให้ Control ทำหน้าที่ DNS Lookup เท่านั้น"
+        }
+      ],
+      "correctOptionId": "ก",
+      "answer": "แยกคำสั่ง/ผลตอบกลับออกจากการถ่ายโอนไฟล์หรือรายการไฟล์",
+      "explanation": "Control Connection จัดการคำสั่งและการตอบกลับ ส่วน Data Connection ขนส่งข้อมูล",
+      "references": [
+        {
+          "file": "Chapter 26_SMT-FTPFinal).pdf",
+          "pdfPages": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "pageLabel": "26-34"
+        }
+      ]
+    },
+    {
+      "id": 156,
+      "chapter": "27",
+      "chapterTitle": "HTTP and WWW",
+      "topic": "HTTP Port",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "HTTP แบบดั้งเดิมบน TCP ใช้ Well-known Port เริ่มต้นเท่าใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "53"
+        },
+        {
+          "id": "ข",
+          "text": "25"
+        },
+        {
+          "id": "ค",
+          "text": "443"
+        },
+        {
+          "id": "ง",
+          "text": "21"
+        },
+        {
+          "id": "จ",
+          "text": "80"
+        }
+      ],
+      "correctOptionId": "จ",
+      "answer": "80",
+      "explanation": "สไลด์ระบุ HTTP ใช้ TCP Port 80; HTTPS ใช้ค่าเริ่มต้น 443",
+      "references": [
+        {
+          "file": "newChapter 27_2_HTTP-WWW.pdf",
+          "pdfPages": [
+            4
+          ],
+          "pageLabel": "4"
+        }
+      ]
+    },
+    {
+      "id": 157,
+      "chapter": "27",
+      "chapterTitle": "HTTP and WWW",
+      "topic": "HTTP Request Line",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "HTTP/1.x Request Line ประกอบด้วยข้อมูลใดตามลำดับ?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Method, Status Phrase, Body"
+        },
+        {
+          "id": "ข",
+          "text": "URL, Status Code, HTTP Version"
+        },
+        {
+          "id": "ค",
+          "text": "Header, Body, Status Code"
+        },
+        {
+          "id": "ง",
+          "text": "HTTP Version, Status Code, Status Phrase"
+        },
+        {
+          "id": "จ",
+          "text": "Method, Request Target/URL, HTTP Version"
+        }
+      ],
+      "correctOptionId": "จ",
+      "answer": "Method, Request Target/URL, HTTP Version",
+      "explanation": "Request Line ประกอบด้วยวิธีร้องขอ เป้าหมาย และเวอร์ชัน",
+      "references": [
+        {
+          "file": "newChapter 27_2_HTTP-WWW.pdf",
+          "pdfPages": [
+            6,
+            7
+          ],
+          "pageLabel": "6-7"
+        }
+      ]
+    },
+    {
+      "id": 158,
+      "chapter": "27",
+      "chapterTitle": "HTTP and WWW",
+      "topic": "HTTP Status Line",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "HTTP/1.x Response Status Line ประกอบด้วยข้อมูลใดตามลำดับ?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Host, Content-Type, Body"
+        },
+        {
+          "id": "ข",
+          "text": "Status Code, URL, Method"
+        },
+        {
+          "id": "ค",
+          "text": "Content-Length, Method, Version"
+        },
+        {
+          "id": "ง",
+          "text": "Method, URL, HTTP Version"
+        },
+        {
+          "id": "จ",
+          "text": "HTTP Version, Status Code, Status Phrase"
+        }
+      ],
+      "correctOptionId": "จ",
+      "answer": "HTTP Version, Status Code, Status Phrase",
+      "explanation": "Status Line บอกเวอร์ชัน รหัสสถานะ และข้อความสถานะ",
+      "references": [
+        {
+          "file": "newChapter 27_2_HTTP-WWW.pdf",
+          "pdfPages": [
+            6,
+            7
+          ],
+          "pageLabel": "6-7"
+        }
+      ]
+    },
+    {
+      "id": 159,
+      "chapter": "27",
+      "chapterTitle": "HTTP and WWW",
+      "topic": "HTTP GET",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "หาก Client ต้องการร้องขอ Resource เพื่ออ่านข้อมูล โดยไม่มุ่งเปลี่ยนแปลงข้อมูล ควรใช้ Method ใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "CONNECT"
+        },
+        {
+          "id": "ข",
+          "text": "PUT"
+        },
+        {
+          "id": "ค",
+          "text": "POST"
+        },
+        {
+          "id": "ง",
+          "text": "TRACE"
+        },
+        {
+          "id": "จ",
+          "text": "GET"
+        }
+      ],
+      "correctOptionId": "จ",
+      "answer": "GET",
+      "explanation": "GET ใช้ร้องขอข้อมูลของ Resource",
+      "references": [
+        {
+          "file": "newChapter 27_2_HTTP-WWW.pdf",
+          "pdfPages": [
+            8,
+            16,
+            17,
+            18,
+            20
+          ],
+          "pageLabel": "8,16-18,20"
+        }
+      ]
+    },
+    {
+      "id": 160,
+      "chapter": "27",
+      "chapterTitle": "HTTP and WWW",
+      "topic": "HTTP HEAD",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "HTTP Method ใดร้องขอข้อมูล Header ของ Resource โดยไม่ขอ Response Body?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "TRACE"
+        },
+        {
+          "id": "ข",
+          "text": "POST"
+        },
+        {
+          "id": "ค",
+          "text": "GET"
+        },
+        {
+          "id": "ง",
+          "text": "HEAD"
+        },
+        {
+          "id": "จ",
+          "text": "PUT"
+        }
+      ],
+      "correctOptionId": "ง",
+      "answer": "HEAD",
+      "explanation": "HEAD มีหน้าที่ขอข้อมูลเกี่ยวกับ Resource โดยไม่ส่งเนื้อหา Response Body",
+      "references": [
+        {
+          "file": "newChapter 27_2_HTTP-WWW.pdf",
+          "pdfPages": [
+            8
+          ],
+          "pageLabel": "8"
+        }
+      ]
+    },
+    {
+      "id": 161,
+      "chapter": "27",
+      "chapterTitle": "HTTP and WWW",
+      "topic": "HTTP POST",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "หาก Client ส่งข้อมูลแบบฟอร์มให้ Server ประมวลผลตามตัวอย่างในสไลด์ ควรใช้ Method ใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "CONNECT"
+        },
+        {
+          "id": "ข",
+          "text": "HEAD"
+        },
+        {
+          "id": "ค",
+          "text": "GET"
+        },
+        {
+          "id": "ง",
+          "text": "POST"
+        },
+        {
+          "id": "จ",
+          "text": "TRACE"
+        }
+      ],
+      "correctOptionId": "ง",
+      "answer": "POST",
+      "explanation": "POST ใช้ส่งข้อมูลให้ Server ประมวลผล เช่น ข้อมูลแบบฟอร์ม",
+      "references": [
+        {
+          "file": "newChapter 27_2_HTTP-WWW.pdf",
+          "pdfPages": [
+            16,
+            17,
+            18,
+            22
+          ],
+          "pageLabel": "16-18,22"
+        }
+      ]
+    },
+    {
+      "id": 162,
+      "chapter": "27",
+      "chapterTitle": "HTTP and WWW",
+      "topic": "HTTP Status 404",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "Server ติดต่อได้ แต่ไม่พบ Resource ที่ร้องขอ จะตรงกับ Status Code ใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "403 Forbidden"
+        },
+        {
+          "id": "ข",
+          "text": "401 Unauthorized"
+        },
+        {
+          "id": "ค",
+          "text": "400 Bad Request"
+        },
+        {
+          "id": "ง",
+          "text": "500 Internal Server Error"
+        },
+        {
+          "id": "จ",
+          "text": "404 Not Found"
+        }
+      ],
+      "correctOptionId": "จ",
+      "answer": "404 Not Found",
+      "explanation": "404 บ่งชี้ว่า Server ไม่พบ Resource ที่ร้องขอ",
+      "references": [
+        {
+          "file": "newChapter 27_2_HTTP-WWW.pdf",
+          "pdfPages": [
+            10
+          ],
+          "pageLabel": "10"
+        }
+      ]
+    },
+    {
+      "id": 163,
+      "chapter": "27",
+      "chapterTitle": "HTTP and WWW",
+      "topic": "HTTP Status 500",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "Server เกิดข้อผิดพลาดภายในขณะประมวลผล Request ตรงกับ Status Code ใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "500 Internal Server Error"
+        },
+        {
+          "id": "ข",
+          "text": "200 OK"
+        },
+        {
+          "id": "ค",
+          "text": "400 Bad Request"
+        },
+        {
+          "id": "ง",
+          "text": "301 Moved Permanently"
+        },
+        {
+          "id": "จ",
+          "text": "404 Not Found"
+        }
+      ],
+      "correctOptionId": "ก",
+      "answer": "500 Internal Server Error",
+      "explanation": "500 เป็นข้อผิดพลาดฝั่ง Server ภายในระบบ",
+      "references": [
+        {
+          "file": "newChapter 27_2_HTTP-WWW.pdf",
+          "pdfPages": [
+            10
+          ],
+          "pageLabel": "10"
+        }
+      ]
+    },
+    {
+      "id": 164,
+      "chapter": "27",
+      "chapterTitle": "HTTP and WWW",
+      "topic": "HTTP Content-Length",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "HTTP Header ใดระบุความยาวของ Message Content เป็นจำนวน bytes เมื่อมีการระบุค่านี้?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "User-Agent"
+        },
+        {
+          "id": "ข",
+          "text": "Content-Length"
+        },
+        {
+          "id": "ค",
+          "text": "Accept-Language"
+        },
+        {
+          "id": "ง",
+          "text": "Host"
+        },
+        {
+          "id": "จ",
+          "text": "Content-Type"
+        }
+      ],
+      "correctOptionId": "ข",
+      "answer": "Content-Length",
+      "explanation": "Content-Length ระบุความยาวข้อมูลเป็นจำนวน octets หรือ bytes",
+      "references": [
+        {
+          "file": "newChapter 27_2_HTTP-WWW.pdf",
+          "pdfPages": [
+            13,
+            14,
+            15
+          ],
+          "pageLabel": "13-15"
+        }
+      ]
+    },
+    {
+      "id": 165,
+      "chapter": "27",
+      "chapterTitle": "HTTP and WWW",
+      "topic": "HTTP Persistent",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "HTTP/1.1 ตามสไลด์กำหนดการเชื่อมต่อแบบใดเป็นค่าเริ่มต้น?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Persistent Connection"
+        },
+        {
+          "id": "ข",
+          "text": "UDP Datagram Connection"
+        },
+        {
+          "id": "ค",
+          "text": "ปิด Connection หลัง Request ทุกครั้ง"
+        },
+        {
+          "id": "ง",
+          "text": "Raw IP Connection"
+        },
+        {
+          "id": "จ",
+          "text": "Nonpersistent Connection"
+        }
+      ],
+      "correctOptionId": "ก",
+      "answer": "Persistent Connection",
+      "explanation": "HTTP/1.1 ใช้ Persistent Connection โดยปริยายเพื่อใช้ Connection ซ้ำได้",
+      "references": [
+        {
+          "file": "newChapter 27_2_HTTP-WWW.pdf",
+          "pdfPages": [
+            26
+          ],
+          "pageLabel": "26"
+        }
+      ]
+    },
+    {
+      "id": 166,
+      "chapter": "subnet",
+      "chapterTitle": "Subnetting",
+      "topic": "Subnet /26",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "Subnet Mask ของ IPv4 Prefix /26 คือข้อใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "255.255.255.240"
+        },
+        {
+          "id": "ข",
+          "text": "255.255.252.0"
+        },
+        {
+          "id": "ค",
+          "text": "255.255.255.192"
+        },
+        {
+          "id": "ง",
+          "text": "255.255.255.224"
+        },
+        {
+          "id": "จ",
+          "text": "255.255.255.128"
+        }
+      ],
+      "correctOptionId": "ค",
+      "answer": "255.255.255.192",
+      "explanation": "/26 มีบิต 1 จำนวน 26 บิต เหลือ 2 บิตแรกของ octet สุดท้ายเป็น 11000000 = 192",
+      "references": [
+        {
+          "file": "Final-Net ตรวจแล้ว.pdf",
+          "pdfPages": [
+            9
+          ],
+          "pageLabel": "9"
+        }
+      ]
+    },
+    {
+      "id": 167,
+      "chapter": "subnet",
+      "chapterTitle": "Subnetting",
+      "topic": "Subnet /19",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "Subnet Mask ของ IPv4 Prefix /19 คือข้อใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "255.255.240.0"
+        },
+        {
+          "id": "ข",
+          "text": "255.255.255.0"
+        },
+        {
+          "id": "ค",
+          "text": "255.224.0.0"
+        },
+        {
+          "id": "ง",
+          "text": "255.255.224.0"
+        },
+        {
+          "id": "จ",
+          "text": "255.255.192.0"
+        }
+      ],
+      "correctOptionId": "ง",
+      "answer": "255.255.224.0",
+      "explanation": "/19 = 8 + 8 + 3 บิตหนึ่ง จึงได้ octet ที่สาม 11100000 = 224",
+      "references": [
+        {
+          "file": "Final-Net ตรวจแล้ว.pdf",
+          "pdfPages": [
+            9
+          ],
+          "pageLabel": "9"
+        }
+      ]
+    },
+    {
+      "id": 168,
+      "chapter": "subnet",
+      "chapterTitle": "Subnetting",
+      "topic": "Subnet /28",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "Subnet Mask ของ IPv4 Prefix /28 คือข้อใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "255.255.240.0"
+        },
+        {
+          "id": "ข",
+          "text": "255.255.255.192"
+        },
+        {
+          "id": "ค",
+          "text": "255.255.255.248"
+        },
+        {
+          "id": "ง",
+          "text": "255.255.255.224"
+        },
+        {
+          "id": "จ",
+          "text": "255.255.255.240"
+        }
+      ],
+      "correctOptionId": "จ",
+      "answer": "255.255.255.240",
+      "explanation": "/28 มี 24 บิตแรกเต็มและ 4 บิตหนึ่งใน octet สุดท้าย = 240",
+      "references": [
+        {
+          "file": "Final-Net ตรวจแล้ว.pdf",
+          "pdfPages": [
+            9
+          ],
+          "pageLabel": "9"
+        }
+      ]
+    },
+    {
+      "id": 169,
+      "chapter": "subnet",
+      "chapterTitle": "Subnetting",
+      "topic": "Subnet Reverse Prefix",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "Subnet Mask 255.255.248.0 ตรงกับ Prefix ใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "/19"
+        },
+        {
+          "id": "ข",
+          "text": "/20"
+        },
+        {
+          "id": "ค",
+          "text": "/21"
+        },
+        {
+          "id": "ง",
+          "text": "/22"
+        },
+        {
+          "id": "จ",
+          "text": "/23"
+        }
+      ],
+      "correctOptionId": "ค",
+      "answer": "/21",
+      "explanation": "248 = 11111000 มีบิตหนึ่ง 5 บิต รวม 16 + 5 = 21",
+      "references": [
+        {
+          "file": "Final-Net ตรวจแล้ว.pdf",
+          "pdfPages": [
+            9
+          ],
+          "pageLabel": "9"
+        }
+      ]
+    },
+    {
+      "id": 170,
+      "chapter": "subnet",
+      "chapterTitle": "Subnetting",
+      "topic": "Subnet Binary",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "Subnet Mask 11111111.11111111.11111111.11111100 ในรูปเลขฐานสิบคืออะไร?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "255.255.252.0"
+        },
+        {
+          "id": "ข",
+          "text": "255.255.255.252"
+        },
+        {
+          "id": "ค",
+          "text": "255.255.255.248"
+        },
+        {
+          "id": "ง",
+          "text": "255.255.255.254"
+        },
+        {
+          "id": "จ",
+          "text": "255.255.255.240"
+        }
+      ],
+      "correctOptionId": "ข",
+      "answer": "255.255.255.252",
+      "explanation": "11111100 = 128 + 64 + 32 + 16 + 8 + 4 = 252; เป็น /30",
+      "references": [
+        {
+          "file": "Final-Net ตรวจแล้ว.pdf",
+          "pdfPages": [
+            9
+          ],
+          "pageLabel": "9"
+        }
+      ]
+    },
+    {
+      "id": 171,
+      "chapter": "28",
+      "chapterTitle": "Cryptography",
+      "topic": "Key Comparison",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ข้อใดเปรียบเทียบประสิทธิภาพของ Symmetric-key และ Asymmetric-key ได้ถูกต้องตามหลักทั่วไปในสไลด์?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Symmetric-key ต้องใช้กุญแจสาธารณะในการถอดรหัสเสมอ"
+        },
+        {
+          "id": "ข",
+          "text": "Symmetric-key มักเร็วกว่าและเหมาะกับข้อมูลจำนวนมาก"
+        },
+        {
+          "id": "ค",
+          "text": "Asymmetric-key มักเร็วกว่าและเหมาะกับข้อมูลจำนวนมากกว่า Symmetric-key"
+        },
+        {
+          "id": "ง",
+          "text": "ทั้งสองมีความเร็วเท่ากันเสมอ"
+        },
+        {
+          "id": "จ",
+          "text": "Asymmetric-key ใช้กุญแจลับร่วมกันเพียงดอกเดียว"
+        }
+      ],
+      "correctOptionId": "ข",
+      "answer": "Symmetric-key มักเร็วกว่าและเหมาะกับข้อมูลจำนวนมาก",
+      "explanation": "สไลด์เปรียบเทียบว่า Symmetric-key เร็วกว่าและเหมาะกับข้อมูลจำนวนมาก",
+      "references": [
+        {
+          "file": "newChapter 27 OKCrytography.pdf",
+          "pdfPages": [
+            7,
+            15
+          ],
+          "pageLabel": "7,15"
+        }
+      ]
+    },
+    {
+      "id": 172,
+      "chapter": "28",
+      "chapterTitle": "Cryptography",
+      "topic": "Asymmetric Decryption",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "Alice เข้ารหัสข้อความด้วย Public Key ของ Bob เพื่อให้ Bob อ่านได้ Bob ต้องใช้กุญแจใดถอดรหัส?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Shared Secret Key ที่ไม่ได้เกี่ยวข้อง"
+        },
+        {
+          "id": "ข",
+          "text": "Public Key ของ Bob"
+        },
+        {
+          "id": "ค",
+          "text": "Private Key ของ Bob"
+        },
+        {
+          "id": "ง",
+          "text": "Private Key ของ Alice"
+        },
+        {
+          "id": "จ",
+          "text": "Public Key ของ Alice"
+        }
+      ],
+      "correctOptionId": "ค",
+      "answer": "Private Key ของ Bob",
+      "explanation": "กุญแจที่จับคู่กับ Public Key ของ Bob คือ Private Key ของ Bob",
+      "references": [
+        {
+          "file": "newChapter 27 OKCrytography.pdf",
+          "pdfPages": [
+            11,
+            12
+          ],
+          "pageLabel": "11-12"
+        }
+      ]
+    },
+    {
+      "id": 173,
+      "chapter": "28",
+      "chapterTitle": "Cryptography",
+      "topic": "Caesar Decryption",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "กำหนด Shift Cipher ใช้ Key = 3 และเข้ารหัสโดยเลื่อนไปข้างหน้า หาก Ciphertext คือ QHW จะได้ Plaintext อะไร?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "NET"
+        },
+        {
+          "id": "ข",
+          "text": "QET"
+        },
+        {
+          "id": "ค",
+          "text": "NFW"
+        },
+        {
+          "id": "ง",
+          "text": "MET"
+        },
+        {
+          "id": "จ",
+          "text": "TKZ"
+        }
+      ],
+      "correctOptionId": "ก",
+      "answer": "NET",
+      "explanation": "ถอดรหัสโดยเลื่อนกลับ 3 ตำแหน่ง: Q→N, H→E, W→T",
+      "references": [
+        {
+          "file": "newChapter 27 OKCrytography.pdf",
+          "pdfPages": [
+            23,
+            24,
+            25
+          ],
+          "pageLabel": "23-25"
+        }
+      ]
+    },
+    {
+      "id": 174,
+      "chapter": "28",
+      "chapterTitle": "Cryptography",
+      "topic": "Transposition Calculation",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "กำหนดให้ Ciphertext อ่าน Plaintext ตามตำแหน่ง 3, 4, 1, 2 ในแต่ละ Block ขนาด 4 ตัวอักษร ถ้า Plaintext = NETS ผลลัพธ์คืออะไร?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "TSNE"
+        },
+        {
+          "id": "ข",
+          "text": "STEN"
+        },
+        {
+          "id": "ค",
+          "text": "SNET"
+        },
+        {
+          "id": "ง",
+          "text": "ETSN"
+        },
+        {
+          "id": "จ",
+          "text": "NEST"
+        }
+      ],
+      "correctOptionId": "ก",
+      "answer": "TSNE",
+      "explanation": "อ่านตำแหน่ง 3=T, 4=S, 1=N, 2=E ตาม Key ที่โจทย์กำหนด",
+      "references": [
+        {
+          "file": "newChapter 27 OKCrytography.pdf",
+          "pdfPages": [
+            26,
+            27,
+            28
+          ],
+          "pageLabel": "26-28"
+        }
+      ]
+    },
+    {
+      "id": 175,
+      "chapter": "28",
+      "chapterTitle": "Cryptography",
+      "topic": "Transposition Padding",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "กำหนด Block ขนาด 4 ตัวอักษร ต้องเข้ารหัสข้อความ NETWORK โดยลบช่องว่างก่อนและเติม Z ให้เต็ม Block จะได้ Block สุดท้ายใดก่อนสลับตำแหน่ง?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "NETW"
+        },
+        {
+          "id": "ข",
+          "text": "ORKK"
+        },
+        {
+          "id": "ค",
+          "text": "RKZZ"
+        },
+        {
+          "id": "ง",
+          "text": "WORK"
+        },
+        {
+          "id": "จ",
+          "text": "ORKZ"
+        }
+      ],
+      "correctOptionId": "จ",
+      "answer": "ORKZ",
+      "explanation": "NETWORK มี 7 ตัวอักษร แบ่งเป็น NETW และ ORK จึงเติม Z เป็น ORKZ",
+      "references": [
+        {
+          "file": "newChapter 27 OKCrytography.pdf",
+          "pdfPages": [
+            29,
+            30
+          ],
+          "pageLabel": "29-30"
+        }
+      ]
+    },
+    {
+      "id": 176,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "CIA Triad Comparison",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "การจำกัดการอ่านข้อมูลและการป้องกันการแก้ไขข้อมูลโดยไม่ได้รับอนุญาต ตรงกับองค์ประกอบ CIA ตามลำดับใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Confidentiality และ Integrity"
+        },
+        {
+          "id": "ข",
+          "text": "Integrity และ Availability"
+        },
+        {
+          "id": "ค",
+          "text": "Availability และ Confidentiality"
+        },
+        {
+          "id": "ง",
+          "text": "Confidentiality และ Availability"
+        },
+        {
+          "id": "จ",
+          "text": "Integrity และ Confidentiality"
+        }
+      ],
+      "correctOptionId": "ก",
+      "answer": "Confidentiality และ Integrity",
+      "explanation": "Confidentiality รักษาความลับ ส่วน Integrity รักษาความถูกต้องและครบถ้วนของข้อมูล",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            3
+          ],
+          "pageLabel": "3"
+        }
+      ]
+    },
+    {
+      "id": 177,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "Pegasus Spyware",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ตามกรณีศึกษาในสไลด์ Pegasus จัดเป็นซอฟต์แวร์ประเภทใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Ransomware"
+        },
+        {
+          "id": "ข",
+          "text": "Spyware"
+        },
+        {
+          "id": "ค",
+          "text": "Antivirus"
+        },
+        {
+          "id": "ง",
+          "text": "SIEM"
+        },
+        {
+          "id": "จ",
+          "text": "Firewall"
+        }
+      ],
+      "correctOptionId": "ข",
+      "answer": "Spyware",
+      "explanation": "Pegasus เป็นกรณีศึกษา Spyware ที่มุ่งเข้าถึงและเฝ้าติดตามข้อมูลบนอุปกรณ์เป้าหมาย",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            34,
+            35
+          ],
+          "pageLabel": "34-35"
+        }
+      ]
+    },
+    {
+      "id": 178,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "Firewall Packet Filtering",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "Firewall ที่ตัดสินใจจาก IP Address, Port และ Protocol โดยไม่ติดตามสถานะ Connection จัดเป็นชนิดใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Next-Generation Firewall"
+        },
+        {
+          "id": "ข",
+          "text": "Application Layer Firewall"
+        },
+        {
+          "id": "ค",
+          "text": "Packet Filtering (Stateless)"
+        },
+        {
+          "id": "ง",
+          "text": "Stateful Inspection"
+        },
+        {
+          "id": "จ",
+          "text": "Unified Threat Management"
+        }
+      ],
+      "correctOptionId": "ค",
+      "answer": "Packet Filtering (Stateless)",
+      "explanation": "Stateless Packet Filtering ตรวจข้อมูลของ Packet ทีละรายการโดยไม่อิงสถานะ Session",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            4
+          ],
+          "pageLabel": "4"
+        }
+      ]
+    },
+    {
+      "id": 179,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "Firewall Stateful",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "Firewall ที่ติดตามสถานะ Connection เพื่อพิจารณาว่า Packet สอดคล้องกับ Session หรือไม่คืออะไร?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Stateful Inspection"
+        },
+        {
+          "id": "ข",
+          "text": "Network Switch"
+        },
+        {
+          "id": "ค",
+          "text": "DNS Resolver"
+        },
+        {
+          "id": "ง",
+          "text": "Application Proxy เท่านั้น"
+        },
+        {
+          "id": "จ",
+          "text": "Packet Filtering แบบ Stateless"
+        }
+      ],
+      "correctOptionId": "ก",
+      "answer": "Stateful Inspection",
+      "explanation": "Stateful Firewall ใช้ Connection State ในการตัดสินใจอนุญาตหรือปิดกั้น",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            4
+          ],
+          "pageLabel": "4"
+        }
+      ]
+    },
+    {
+      "id": 180,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "Firewall Application",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "Firewall ที่ตรวจข้อมูลระดับ Application Layer เช่น HTTP และ FTP คือประเภทใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Layer 2 Switch"
+        },
+        {
+          "id": "ข",
+          "text": "Basic IP Router"
+        },
+        {
+          "id": "ค",
+          "text": "Application Layer Firewall / Proxy"
+        },
+        {
+          "id": "ง",
+          "text": "Stateless Packet Filtering"
+        },
+        {
+          "id": "จ",
+          "text": "ARP Cache"
+        }
+      ],
+      "correctOptionId": "ค",
+      "answer": "Application Layer Firewall / Proxy",
+      "explanation": "Application Layer Firewall ตรวจข้อมูลระดับโปรโตคอลของแอปพลิเคชัน",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            4
+          ],
+          "pageLabel": "4"
+        }
+      ]
+    },
+    {
+      "id": 181,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "Firewall NGFW",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "Firewall ที่รวมการตรวจ Application เข้ากับความสามารถ IPS และการควบคุมเชิงลึกตามสไลด์คือข้อใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Stateless Packet Filter"
+        },
+        {
+          "id": "ข",
+          "text": "Layer 2 Switch"
+        },
+        {
+          "id": "ค",
+          "text": "Basic Stateful Firewall เท่านั้น"
+        },
+        {
+          "id": "ง",
+          "text": "Next-Generation Firewall (NGFW)"
+        },
+        {
+          "id": "จ",
+          "text": "DNS Resolver"
+        }
+      ],
+      "correctOptionId": "ง",
+      "answer": "Next-Generation Firewall (NGFW)",
+      "explanation": "NGFW เพิ่มความสามารถด้าน Application Control และการป้องกันภัยเหนือ Firewall พื้นฐาน",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            4
+          ],
+          "pageLabel": "4"
+        }
+      ]
+    },
+    {
+      "id": 182,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "Signature Detection",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "IDS ที่ตรวจจับโดยเปรียบเทียบ Traffic กับรูปแบบการโจมตีที่รู้จักอยู่แล้วใช้วิธีใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Data Encryption"
+        },
+        {
+          "id": "ข",
+          "text": "Policy-based Detection"
+        },
+        {
+          "id": "ค",
+          "text": "Log Retention"
+        },
+        {
+          "id": "ง",
+          "text": "Signature-based Detection"
+        },
+        {
+          "id": "จ",
+          "text": "Anomaly-based Detection"
+        }
+      ],
+      "correctOptionId": "ง",
+      "answer": "Signature-based Detection",
+      "explanation": "Signature-based Detection ใช้ลายเซ็นหรือรูปแบบภัยที่ทราบแล้ว",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            5
+          ],
+          "pageLabel": "5"
+        }
+      ]
+    },
+    {
+      "id": 183,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "Anomaly Detection",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ระบบตรวจจับพฤติกรรมเบี่ยงเบนไปจาก Baseline ปกติใช้หลักการใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Data Encryption"
+        },
+        {
+          "id": "ข",
+          "text": "Anomaly-based Detection"
+        },
+        {
+          "id": "ค",
+          "text": "Packet Forwarding"
+        },
+        {
+          "id": "ง",
+          "text": "Static Routing"
+        },
+        {
+          "id": "จ",
+          "text": "Signature-based Detection"
+        }
+      ],
+      "correctOptionId": "ข",
+      "answer": "Anomaly-based Detection",
+      "explanation": "Anomaly-based Detection ตรวจความผิดปกติเทียบกับพฤติกรรมปกติ",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            5
+          ],
+          "pageLabel": "5"
+        }
+      ]
+    },
+    {
+      "id": 184,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "Recon Comparison",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "การศึกษาข้อมูลสาธารณะโดยไม่ติดต่อระบบเป้าหมาย และการสำรวจที่ติดต่อระบบโดยตรง จัดเป็น Reconnaissance ประเภทใดตามลำดับ?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Passive ทั้งสองกรณี"
+        },
+        {
+          "id": "ข",
+          "text": "Active ทั้งสองกรณี"
+        },
+        {
+          "id": "ค",
+          "text": "Exfiltration และ Active"
+        },
+        {
+          "id": "ง",
+          "text": "Passive และ Active"
+        },
+        {
+          "id": "จ",
+          "text": "Active และ Passive"
+        }
+      ],
+      "correctOptionId": "ง",
+      "answer": "Passive และ Active",
+      "explanation": "Passive Recon ไม่โต้ตอบระบบโดยตรง ส่วน Active Recon มีการติดต่อระบบเป้าหมายและต้องอยู่ในขอบเขตที่ได้รับอนุญาต",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            9,
+            10,
+            11
+          ],
+          "pageLabel": "9-11"
+        }
+      ]
+    },
+    {
+      "id": 185,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "Log Correlation",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "เมื่อนักวิเคราะห์นำเหตุการณ์จาก Device Log, DNS Log และ Identity Log มาเชื่อมโยงตามเวลาและบริบทเพื่อประเมินเหตุการณ์เดียวกัน กำลังใช้หลักการใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Packet Filtering"
+        },
+        {
+          "id": "ข",
+          "text": "Data Encryption"
+        },
+        {
+          "id": "ค",
+          "text": "Route Aggregation"
+        },
+        {
+          "id": "ง",
+          "text": "Subnetting"
+        },
+        {
+          "id": "จ",
+          "text": "Log Correlation"
+        }
+      ],
+      "correctOptionId": "จ",
+      "answer": "Log Correlation",
+      "explanation": "Correlation เชื่อมโยงเหตุการณ์จากหลายแหล่งตามเวลา อุปกรณ์ ผู้ใช้ และบริบท ไม่ใช่สรุปจาก Log เดียว",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            25,
+            43
+          ],
+          "pageLabel": "25,43"
+        }
+      ]
+    },
+    {
+      "id": 186,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "Vulnerability",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "จุดอ่อนในระบบ ซอฟต์แวร์ หรือการตั้งค่าที่อาจถูกใช้โจมตีเรียกว่าอะไร?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Spyware"
+        },
+        {
+          "id": "ข",
+          "text": "Exploit"
+        },
+        {
+          "id": "ค",
+          "text": "Payload"
+        },
+        {
+          "id": "ง",
+          "text": "Command and Control"
+        },
+        {
+          "id": "จ",
+          "text": "Vulnerability"
+        }
+      ],
+      "correctOptionId": "จ",
+      "answer": "Vulnerability",
+      "explanation": "Vulnerability คือจุดอ่อน ส่วน Exploit คือวิธีใช้ประโยชน์จากจุดอ่อนนั้น",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            13,
+            14,
+            39
+          ],
+          "pageLabel": "13-14,39"
+        }
+      ]
+    },
+    {
+      "id": 187,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "Attack Surface",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "บริการหรือส่วนต่าง ๆ ของระบบที่สามารถเข้าถึงและอาจเป็นช่องทางโจมตีรวมเรียกว่าอะไร?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Security Baseline"
+        },
+        {
+          "id": "ข",
+          "text": "Attack Surface"
+        },
+        {
+          "id": "ค",
+          "text": "Exfiltration"
+        },
+        {
+          "id": "ง",
+          "text": "Incident Timeline"
+        },
+        {
+          "id": "จ",
+          "text": "Payload"
+        }
+      ],
+      "correctOptionId": "ข",
+      "answer": "Attack Surface",
+      "explanation": "Attack Surface หมายถึงพื้นที่หรือช่องทางที่อาจถูกเข้าถึงเพื่อโจมตี ไม่จำเป็นต้องมีช่องโหว่ทุกจุด",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            14
+          ],
+          "pageLabel": "14"
+        }
+      ]
+    },
+    {
+      "id": 188,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "Malware vs Payload",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ข้อใดอธิบายความสัมพันธ์ระหว่าง Payload และ Malware ได้ถูกต้องที่สุด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Payload คือ Firewall ส่วน Malware คือ Log"
+        },
+        {
+          "id": "ข",
+          "text": "ทั้งสองคำหมายถึง Vulnerability เท่านั้น"
+        },
+        {
+          "id": "ค",
+          "text": "Malware คือช่องโหว่ ส่วน Payload คือการแพตช์"
+        },
+        {
+          "id": "ง",
+          "text": "Payload ทุกชนิดต้องเป็น Spyware"
+        },
+        {
+          "id": "จ",
+          "text": "Payload คือโค้ดหรือคำสั่งที่ทำงานตามเป้าหมาย ส่วน Malware คือซอฟต์แวร์ประสงค์ร้าย"
+        }
+      ],
+      "correctOptionId": "จ",
+      "answer": "Payload คือโค้ดหรือคำสั่งที่ทำงานตามเป้าหมาย ส่วน Malware คือซอฟต์แวร์ประสงค์ร้าย",
+      "explanation": "Payload เป็นส่วนที่ทำงานให้เกิดผล ส่วน Malware คือโปรแกรมประสงค์ร้ายที่อาจมี Payload",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            16,
+            39
+          ],
+          "pageLabel": "16,39"
+        }
+      ]
+    },
+    {
+      "id": 189,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "Exfiltration",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "เมื่อข้อมูลถูกส่งออกนอกขอบเขตที่อนุญาตโดยไม่ได้รับอนุญาต เหตุการณ์นี้เรียกว่าอะไร?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Exfiltration"
+        },
+        {
+          "id": "ข",
+          "text": "Reconnaissance"
+        },
+        {
+          "id": "ค",
+          "text": "Authentication"
+        },
+        {
+          "id": "ง",
+          "text": "Persistence"
+        },
+        {
+          "id": "จ",
+          "text": "Containment"
+        }
+      ],
+      "correctOptionId": "ก",
+      "answer": "Exfiltration",
+      "explanation": "Exfiltration คือการนำข้อมูลออกจากระบบโดยไม่ได้รับอนุญาต",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            21
+          ],
+          "pageLabel": "21"
+        }
+      ]
+    },
+    {
+      "id": 190,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "C2 vs Exfiltration",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ข้อใดแยกบทบาทของ C2 และ Exfiltration ได้ถูกต้อง?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "C2 เน้นแพตช์ระบบ; Exfiltration เน้นควบคุม Firewall"
+        },
+        {
+          "id": "ข",
+          "text": "C2 เน้นสั่งการและควบคุม; Exfiltration เน้นนำข้อมูลออก"
+        },
+        {
+          "id": "ค",
+          "text": "C2 เน้นนำข้อมูลออก; Exfiltration เน้นยืนยันตัวตน"
+        },
+        {
+          "id": "ง",
+          "text": "ทั้งสองหมายถึงการกู้คืนระบบเท่านั้น"
+        },
+        {
+          "id": "จ",
+          "text": "C2 คือการสำรวจ; Exfiltration คือการเพิ่มสิทธิ์"
+        }
+      ],
+      "correctOptionId": "ข",
+      "answer": "C2 เน้นสั่งการและควบคุม; Exfiltration เน้นนำข้อมูลออก",
+      "explanation": "C2 เป็นช่องทางควบคุม ส่วน Exfiltration เป็นการเคลื่อนย้ายข้อมูลออก แม้อาจใช้ช่องทางเดียวกันได้",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            22,
+            41
+          ],
+          "pageLabel": "22,41"
+        }
+      ]
+    },
+    {
+      "id": 191,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "Privilege Escalation",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "การที่บัญชีหรือ Process ได้รับสิทธิ์สูงกว่าที่มีอยู่เดิมโดยไม่ได้รับอนุญาตตรงกับคำใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Privilege Escalation"
+        },
+        {
+          "id": "ข",
+          "text": "Reconnaissance"
+        },
+        {
+          "id": "ค",
+          "text": "Collection"
+        },
+        {
+          "id": "ง",
+          "text": "Exfiltration"
+        },
+        {
+          "id": "จ",
+          "text": "Persistence"
+        }
+      ],
+      "correctOptionId": "ก",
+      "answer": "Privilege Escalation",
+      "explanation": "Privilege Escalation คือการเพิ่มระดับสิทธิ์ เช่น จาก User เป็น Admin",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            8,
+            23
+          ],
+          "pageLabel": "8,23"
+        }
+      ]
+    },
+    {
+      "id": 192,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "Persistence",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "พฤติกรรมที่มุ่งรักษาการเข้าถึงระบบที่ถูกบุกรุกให้คงอยู่เรียกว่าอะไร?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Persistence"
+        },
+        {
+          "id": "ข",
+          "text": "Exfiltration"
+        },
+        {
+          "id": "ค",
+          "text": "Containment"
+        },
+        {
+          "id": "ง",
+          "text": "Initial Access"
+        },
+        {
+          "id": "จ",
+          "text": "Reconnaissance"
+        }
+      ],
+      "correctOptionId": "ก",
+      "answer": "Persistence",
+      "explanation": "Persistence หมายถึงการคงการเข้าถึงหรือการทำงานไว้ในระยะยาว",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            17,
+            23
+          ],
+          "pageLabel": "17,23"
+        }
+      ]
+    },
+    {
+      "id": 193,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "Lateral Movement",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "การเคลื่อนจากเครื่องที่ถูกบุกรุกไปยังเครื่องอื่นภายในเครือข่ายตรงกับแนวคิดใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Lateral Movement"
+        },
+        {
+          "id": "ข",
+          "text": "Data Collection"
+        },
+        {
+          "id": "ค",
+          "text": "Exfiltration"
+        },
+        {
+          "id": "ง",
+          "text": "Eradication"
+        },
+        {
+          "id": "จ",
+          "text": "Passive Recon"
+        }
+      ],
+      "correctOptionId": "ก",
+      "answer": "Lateral Movement",
+      "explanation": "Lateral Movement คือการเคลื่อนการเข้าถึงภายในสภาพแวดล้อมไปยังระบบอื่น",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            8,
+            23
+          ],
+          "pageLabel": "8,23"
+        }
+      ]
+    },
+    {
+      "id": 194,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "Telemetry",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ข้อมูลเหตุการณ์จาก Web Access Log, Host Log, DNS และ Identity Log ที่นำมาวิเคราะห์เรียกรวมว่าอะไร?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Routing Metric"
+        },
+        {
+          "id": "ข",
+          "text": "Telemetry"
+        },
+        {
+          "id": "ค",
+          "text": "Encryption Key"
+        },
+        {
+          "id": "ง",
+          "text": "Payload"
+        },
+        {
+          "id": "จ",
+          "text": "Exploit"
+        }
+      ],
+      "correctOptionId": "ข",
+      "answer": "Telemetry",
+      "explanation": "Telemetry คือข้อมูลหลักฐานจากหลายส่วนของระบบสำหรับตรวจจับและวิเคราะห์เหตุการณ์",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            25,
+            43
+          ],
+          "pageLabel": "25,43"
+        }
+      ]
+    },
+    {
+      "id": 195,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "EDR",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "เครื่องมือใดมุ่งเฝ้าระวัง ตรวจจับ และตอบสนองเหตุการณ์บน Endpoint เช่น คอมพิวเตอร์และ Server?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "DNS"
+        },
+        {
+          "id": "ข",
+          "text": "FTP"
+        },
+        {
+          "id": "ค",
+          "text": "ARP"
+        },
+        {
+          "id": "ง",
+          "text": "Load Balancer"
+        },
+        {
+          "id": "จ",
+          "text": "EDR"
+        }
+      ],
+      "correctOptionId": "จ",
+      "answer": "EDR",
+      "explanation": "Endpoint Detection and Response มุ่งตรวจสอบกิจกรรมบนอุปกรณ์ปลายทางและตอบสนองภัย",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            27,
+            28
+          ],
+          "pageLabel": "27-28"
+        }
+      ]
+    },
+    {
+      "id": 196,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "SIEM",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ระบบใดรวม Log จากหลายแหล่งและวิเคราะห์ความสัมพันธ์ของเหตุการณ์เพื่อสร้าง Alert?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "TCP Socket"
+        },
+        {
+          "id": "ข",
+          "text": "DNS Cache"
+        },
+        {
+          "id": "ค",
+          "text": "Stateless Packet Filter"
+        },
+        {
+          "id": "ง",
+          "text": "SIEM"
+        },
+        {
+          "id": "จ",
+          "text": "EDR Agent เพียงตัวเดียว"
+        }
+      ],
+      "correctOptionId": "ง",
+      "answer": "SIEM",
+      "explanation": "SIEM รวบรวมและเชื่อมโยง Log จากหลายระบบเพื่อสนับสนุนการตรวจจับและตอบสนอง",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            27,
+            28,
+            44
+          ],
+          "pageLabel": "27-28,44"
+        }
+      ]
+    },
+    {
+      "id": 197,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "Detection Errors",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "กิจกรรมปกติถูกแจ้งเตือนว่าเป็นภัย และการโจมตีจริงที่ระบบไม่แจ้งเตือน เรียกว่าอะไรตามลำดับ?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "False Positive และ False Negative"
+        },
+        {
+          "id": "ข",
+          "text": "True Positive และ True Negative"
+        },
+        {
+          "id": "ค",
+          "text": "False Positive ทั้งสองกรณี"
+        },
+        {
+          "id": "ง",
+          "text": "True Negative และ True Positive"
+        },
+        {
+          "id": "จ",
+          "text": "False Negative และ False Positive"
+        }
+      ],
+      "correctOptionId": "ก",
+      "answer": "False Positive และ False Negative",
+      "explanation": "False Positive คือแจ้งเตือนเกินจริง ส่วน False Negative คือพลาดการตรวจจับภัยจริง",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            26,
+            27
+          ],
+          "pageLabel": "26-27"
+        }
+      ]
+    },
+    {
+      "id": 198,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "Lockdown Mode",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ตามสไลด์กรณีศึกษา Pegasus ผู้ใช้ iPhone ที่มีความเสี่ยงสูงอาจพิจารณาเปิดโหมดใดเพื่อลดพื้นที่การโจมตี?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Personal Hotspot"
+        },
+        {
+          "id": "ข",
+          "text": "Airplane Mode เป็นมาตรการถาวร"
+        },
+        {
+          "id": "ค",
+          "text": "Low Power Mode"
+        },
+        {
+          "id": "ง",
+          "text": "Lockdown Mode"
+        },
+        {
+          "id": "จ",
+          "text": "Focus Mode"
+        }
+      ],
+      "correctOptionId": "ง",
+      "answer": "Lockdown Mode",
+      "explanation": "Lockdown Mode เป็นมาตรการเสริมสำหรับผู้ใช้ที่มีความเสี่ยงสูง ช่วยจำกัดฟังก์ชันบางอย่างเพื่อลดพื้นที่โจมตี แต่ไม่รับประกันความปลอดภัยทั้งหมด",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            45
+          ],
+          "pageLabel": "45"
+        }
+      ]
+    },
+    {
+      "id": 199,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "Incident Triage",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ใน Incident Response ขั้นตอนที่ใช้ตรวจสอบ Alert เบื้องต้นและประเมินความรุนแรงเรียกว่าอะไร?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Preserve Evidence"
+        },
+        {
+          "id": "ข",
+          "text": "Containment"
+        },
+        {
+          "id": "ค",
+          "text": "Triage"
+        },
+        {
+          "id": "ง",
+          "text": "Eradication"
+        },
+        {
+          "id": "จ",
+          "text": "Recovery"
+        }
+      ],
+      "correctOptionId": "ค",
+      "answer": "Triage",
+      "explanation": "Triage ตรวจสอบและจัดลำดับความสำคัญของเหตุการณ์ก่อนดำเนินการต่อ",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            29,
+            46
+          ],
+          "pageLabel": "29,46"
+        }
+      ]
+    },
+    {
+      "id": 200,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "Incident Containment",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "เมื่อยืนยันว่ามีเครื่องติด Malware การจำกัดหรือแยกเครื่องที่ได้รับผลกระทบเพื่อป้องกันการลุกลามอยู่ในขั้นตอนใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Collection"
+        },
+        {
+          "id": "ข",
+          "text": "Reconnaissance"
+        },
+        {
+          "id": "ค",
+          "text": "Containment"
+        },
+        {
+          "id": "ง",
+          "text": "Lessons Learned"
+        },
+        {
+          "id": "จ",
+          "text": "Initial Access"
+        }
+      ],
+      "correctOptionId": "ค",
+      "answer": "Containment",
+      "explanation": "Containment มุ่งจำกัดผลกระทบและป้องกันการแพร่กระจาย",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            29,
+            46
+          ],
+          "pageLabel": "29,46"
+        }
+      ]
+    },
+    {
+      "id": 201,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "Preserve Evidence",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "การเก็บรักษา Log, หลักฐานดิจิทัล และ Timeline เพื่อใช้สืบสวน อยู่ในขั้นตอนใด?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Data Exfiltration"
+        },
+        {
+          "id": "ข",
+          "text": "Preserve Evidence"
+        },
+        {
+          "id": "ค",
+          "text": "Privilege Escalation"
+        },
+        {
+          "id": "ง",
+          "text": "Exploit"
+        },
+        {
+          "id": "จ",
+          "text": "Reconnaissance"
+        }
+      ],
+      "correctOptionId": "ข",
+      "answer": "Preserve Evidence",
+      "explanation": "Preserve Evidence รักษาหลักฐานและความน่าเชื่อถือของข้อมูลสำหรับการตรวจสอบ",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            29,
+            46
+          ],
+          "pageLabel": "29,46"
+        }
+      ]
+    },
+    {
+      "id": 202,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "MITRE ATT&CK",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "MITRE ATT&CK ใช้เพื่อวัตถุประสงค์ใดในการศึกษา Cyber Security?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "ค้นหา MAC Address"
+        },
+        {
+          "id": "ข",
+          "text": "จัดหมวดหมู่ Tactics และ Techniques ของผู้โจมตี"
+        },
+        {
+          "id": "ค",
+          "text": "กำหนดหมายเลข TCP Port"
+        },
+        {
+          "id": "ง",
+          "text": "เข้ารหัสข้อมูลด้วยกุญแจสมมาตร"
+        },
+        {
+          "id": "จ",
+          "text": "คำนวณ Subnet Mask"
+        }
+      ],
+      "correctOptionId": "ข",
+      "answer": "จัดหมวดหมู่ Tactics และ Techniques ของผู้โจมตี",
+      "explanation": "MITRE ATT&CK เป็นกรอบความรู้เกี่ยวกับพฤติกรรมและเทคนิคของผู้โจมตี ใช้ช่วยวิเคราะห์และป้องกัน",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            8,
+            32,
+            47
+          ],
+          "pageLabel": "8,32,47"
+        }
+      ]
+    },
+    {
+      "id": 203,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "Pegasus Zero-Click",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "คำว่า Zero-Click ในกรณีศึกษา Pegasus หมายถึงอะไร?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "การโจมตีที่ไม่มีช่องโหว่ของระบบเสมอ"
+        },
+        {
+          "id": "ข",
+          "text": "การโจมตีที่ไม่ต้องให้ผู้ใช้กดลิงก์หรือเปิดไฟล์ด้วยตนเอง"
+        },
+        {
+          "id": "ค",
+          "text": "การโจมตีที่ต้องกดลิงก์สองครั้ง"
+        },
+        {
+          "id": "ง",
+          "text": "การโจมตีที่ตรวจจับได้จาก Firewall ทุกครั้ง"
+        },
+        {
+          "id": "จ",
+          "text": "การโจมตีที่เกิดจากการลืมรหัสผ่านเท่านั้น"
+        }
+      ],
+      "correctOptionId": "ข",
+      "answer": "การโจมตีที่ไม่ต้องให้ผู้ใช้กดลิงก์หรือเปิดไฟล์ด้วยตนเอง",
+      "explanation": "Zero-Click ไม่จำเป็นต้องมีปฏิสัมพันธ์ของผู้ใช้ แต่ยังขึ้นกับช่องโหว่และเงื่อนไขของระบบ",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            34,
+            35,
+            36,
+            37
+          ],
+          "pageLabel": "34-37"
+        }
+      ]
+    },
+    {
+      "id": 204,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "OS Sandbox Escape",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "ข้อใดอธิบาย App Sandbox และ Sandbox Escape ได้ถูกต้อง?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "Sandbox เพิ่มสิทธิ์แอปทุกตัว ส่วน Sandbox Escape ลดสิทธิ์"
+        },
+        {
+          "id": "ข",
+          "text": "Sandbox รวม Log ส่วน Sandbox Escape ลบ Log"
+        },
+        {
+          "id": "ค",
+          "text": "Sandbox กำหนด IP ส่วน Sandbox Escape เปลี่ยน Port"
+        },
+        {
+          "id": "ง",
+          "text": "ทั้งสองเป็นวิธีเข้ารหัสข้อมูล"
+        },
+        {
+          "id": "จ",
+          "text": "Sandbox จำกัดขอบเขตแอป ส่วน Sandbox Escape คือการข้ามข้อจำกัดนั้น"
+        }
+      ],
+      "correctOptionId": "จ",
+      "answer": "Sandbox จำกัดขอบเขตแอป ส่วน Sandbox Escape คือการข้ามข้อจำกัดนั้น",
+      "explanation": "App Sandbox แยกและจำกัดสิทธิ์ของแอป; Sandbox Escape คือการข้ามขอบเขตการแยกนั้น",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            38
+          ],
+          "pageLabel": "38"
+        }
+      ]
+    },
+    {
+      "id": 205,
+      "chapter": "29",
+      "chapterTitle": "Cyber Security and Cyber Attack Lifecycle",
+      "topic": "Pegasus IOC and Defense",
+      "type": "single_choice",
+      "sourceType": "supplementary",
+      "question": "เมื่อไม่พบ IOC ที่รู้จักในการตรวจสอบอุปกรณ์ที่สงสัยว่าเกี่ยวข้องกับ Pegasus ควรสรุปอย่างไร?",
+      "options": [
+        {
+          "id": "ก",
+          "text": "ถือว่าไม่จำเป็นต้องอัปเดตระบบ"
+        },
+        {
+          "id": "ข",
+          "text": "ยืนยันได้ว่าอุปกรณ์ไม่เคยถูกบุกรุก"
+        },
+        {
+          "id": "ค",
+          "text": "ยืนยันว่าอุปกรณ์ถูกบุกรุกแน่นอน"
+        },
+        {
+          "id": "ง",
+          "text": "ลบหลักฐานทั้งหมดทันที"
+        },
+        {
+          "id": "จ",
+          "text": "ยังสรุปไม่ได้ว่าปลอดภัย ต้องประเมินหลักฐานอื่นและบริบท"
+        }
+      ],
+      "correctOptionId": "จ",
+      "answer": "ยังสรุปไม่ได้ว่าปลอดภัย ต้องประเมินหลักฐานอื่นและบริบท",
+      "explanation": "สไลด์ระบุข้อจำกัดของ IOC และแนะนำการตรวจสอบหลายแหล่ง รวมถึงอัปเดตระบบและพิจารณามาตรการป้องกันตามความเสี่ยง",
+      "references": [
+        {
+          "file": "Chapter 29_Cyber_Attack_Lifecycle.pdf",
+          "pdfPages": [
+            42,
+            43,
+            44,
+            45
+          ],
+          "pageLabel": "42-45"
+        }
+      ]
+    }
+  ]
+}

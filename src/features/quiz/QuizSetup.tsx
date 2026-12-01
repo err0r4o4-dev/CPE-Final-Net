@@ -4,15 +4,13 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { chapters } from '@/data/documents';
-import { questions } from '@/data/questions';
+import { BANKS, extraSet, questionsOf } from '@/data/questions';
 import { useBookmarks, useProgress } from '@/hooks/useAppData';
 import { answeredIds, incorrectIds } from '@/lib/progress';
 import {
   DEFAULT_CONFIG,
   buildSessionItems,
   eligibleQuestions,
-  resolveCount,
-  type QuestionCount,
   type QuestionFilter,
   type QuizConfig,
   type QuizMode,
@@ -20,7 +18,6 @@ import {
 import { STORAGE_KEYS, newId, writeJSON, type ExamSession, type PracticeSession } from '@/lib/storage';
 import { cn } from '@/lib/utils';
 
-const COUNTS: QuestionCount[] = [10, 20, 40, 'all'];
 const FILTERS: { v: QuestionFilter; label: string }[] = [
   { v: 'all', label: 'ทุกข้อ' },
   { v: 'unanswered', label: 'ข้อที่ยังไม่เคยทำ' },
@@ -78,10 +75,10 @@ export function QuizSetup({ mode, initial }: { mode: QuizMode; initial?: Partial
   const [cfg, setCfg] = useState<QuizConfig>({
     ...DEFAULT_CONFIG,
     mode,
-    count: mode === 'exam' ? 40 : 20,
     timerEnabled: mode === 'exam',
     timerMinutes: 60,
     ...initial,
+    count: 'all',
   });
   const set = <K extends keyof QuizConfig>(k: K, v: QuizConfig[K]) => setCfg((c) => ({ ...c, [k]: v }));
 
@@ -89,8 +86,9 @@ export function QuizSetup({ mode, initial }: { mode: QuizMode; initial?: Partial
     () => ({ incorrectIds: incorrectIds(progress), bookmarkedIds: bookmarks, answeredIds: answeredIds(progress) }),
     [progress, bookmarks],
   );
-  const eligible = useMemo(() => eligibleQuestions(questions, cfg, ctx), [cfg, ctx]);
-  const actual = resolveCount(cfg.count, eligible.length);
+  const questions = questionsOf(cfg.bank ?? 'main');
+  const eligible = useMemo(() => eligibleQuestions(questions, cfg, ctx), [questions, cfg, ctx]);
+  const actual = eligible.length;
 
   const toggleChapter = (id: string) =>
     set('chapterIds', cfg.chapterIds.includes(id) ? cfg.chapterIds.filter((x) => x !== id) : [...cfg.chapterIds, id]);
@@ -127,12 +125,19 @@ export function QuizSetup({ mode, initial }: { mode: QuizMode; initial?: Partial
       </div>
 
       <div className="card flex flex-col gap-8 p-5 md:p-6">
-        <Field label="จำนวนข้อ" hint={`เข้าเงื่อนไข ${eligible.length} ข้อ · จะได้ ${actual} ข้อ`}>
+        <Field
+          label="ชุดข้อสอบ"
+          hint={
+            cfg.bank === 'extra'
+              ? `${extraSet.title} — ข้อสอบจำลอง ไม่ใช่ข้อสอบจริง`
+              : 'ข้อสอบต้นฉบับ 80 ข้อ + ข้อเพิ่มเติม 81–100'
+          }
+        >
           <Segmented
-            name="จำนวนข้อ"
-            value={cfg.count}
-            onChange={(v) => set('count', v)}
-            options={COUNTS.map((c) => ({ v: c, label: c === 'all' ? `ทั้งหมด` : `${c} ข้อ` }))}
+            name="ชุดข้อสอบ"
+            value={cfg.bank ?? 'main'}
+            onChange={(v) => setCfg((c) => ({ ...c, bank: v, chapterIds: [] }))}
+            options={BANKS.map((b) => ({ v: b.id, label: b.label }))}
           />
         </Field>
 

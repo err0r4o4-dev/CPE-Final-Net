@@ -2,7 +2,8 @@ import { Bookmark, CircleCheck, Play } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
-import { questions } from '@/data/questions';
+// Review lists cover both sets: answers/bookmarks made in the extra set must be reviewable too.
+import { allQuestions as questions } from '@/data/questions';
 import { useBookmarks, useProgress } from '@/hooks/useAppData';
 import { DEFAULT_CONFIG, buildSessionItems, type QuizConfig } from '@/lib/quiz';
 import { STORAGE_KEYS, newId, writeJSON } from '@/lib/storage';

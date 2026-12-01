@@ -88,14 +88,28 @@ describe('scoring', () => {
 });
 
 describe('progress metrics', () => {
-  it('accuracy uses the first answer; review list uses the latest', () => {
+  it('correct/incorrect/accuracy use the latest answer and sum to answered', () => {
+    const q = questions[0]!;
+    const q2 = questions[1]!;
+    const wrong = q.choices.find((c) => c.id !== answerKey(q))!.id;
+    const wrong2 = q2.choices.find((c) => c.id !== answerKey(q2))!.id;
+    let p = recordAnswer({}, q, wrong, 1);
+    p = recordAnswer(p, q, answerKey(q)!, 2);
+    p = recordAnswer(p, q2, answerKey(q2)!, 3);
+    p = recordAnswer(p, q2, wrong2, 4);
+    expect(p[q.id]).toMatchObject({ firstCorrect: false, lastCorrect: true, attempts: 2 });
+    const s = computeStats(questions, p);
+    expect(s).toMatchObject({ answered: 2, correct: 1, incorrect: 1, firstCorrect: 1, accuracy: 50, needsReview: 1 });
+    expect(s.correct + s.incorrect).toBe(s.answered);
+  });
+
+  it('a single question fixed on retry counts as correct', () => {
     const q = questions[0]!;
     const wrong = q.choices.find((c) => c.id !== answerKey(q))!.id;
     let p = recordAnswer({}, q, wrong, 1);
     p = recordAnswer(p, q, answerKey(q)!, 2);
-    expect(p[q.id]).toMatchObject({ firstCorrect: false, lastCorrect: true, attempts: 2 });
     const s = computeStats(questions, p);
-    expect(s).toMatchObject({ answered: 1, firstCorrect: 0, accuracy: 0, needsReview: 0 });
+    expect(s).toMatchObject({ answered: 1, correct: 1, incorrect: 0, accuracy: 100, needsReview: 0 });
     expect(s.completion).toBeCloseTo(100 / questions.length, 1);
     expect(incorrectIds(p).size).toBe(0);
   });

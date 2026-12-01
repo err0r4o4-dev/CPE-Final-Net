@@ -25,7 +25,7 @@ export function HistoryPage() {
       <section className="card p-6">
         <h2 className="text-xl font-bold">ผลการเรียนรายบท</h2>
         <p className="mt-1 text-sm text-muted">
-          Accuracy = ข้อที่ตอบถูกในครั้งแรก ÷ ข้อที่เคยตอบ · Completion = ข้อที่เคยตอบ ÷ ข้อทั้งหมด
+          ทำแล้ว = ถูก + ผิด (นับจากคำตอบล่าสุดของแต่ละข้อ) · Accuracy = ข้อที่ตอบถูกล่าสุด ÷ ข้อที่เคยตอบ · Completion = ข้อที่เคยตอบ ÷ ข้อทั้งหมด
         </p>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[480px] text-left text-[15px]">
@@ -33,6 +33,8 @@ export function HistoryPage() {
               <tr>
                 <th className="py-2 font-medium">บท</th>
                 <th className="py-2 font-medium">ทำแล้ว</th>
+                <th className="py-2 font-medium">ถูก</th>
+                <th className="py-2 font-medium">ผิด</th>
                 <th className="py-2 font-medium">Completion</th>
                 <th className="py-2 font-medium">Accuracy</th>
               </tr>
@@ -53,6 +55,8 @@ export function HistoryPage() {
                     <td className="py-3 tabular-nums">
                       {s.answered}/{s.total}
                     </td>
+                    <td className="py-3 tabular-nums text-success">{s.correct}</td>
+                    <td className="py-3 tabular-nums text-error">{s.incorrect}</td>
                     <td className="w-40 py-3">
                       <ProgressBar value={s.completion} label={`Completion บท ${c.number}`} />
                     </td>
@@ -65,6 +69,8 @@ export function HistoryPage() {
                 <td className="py-3 tabular-nums">
                   {overall.answered}/{overall.total}
                 </td>
+                <td className="py-3 tabular-nums text-success">{overall.correct}</td>
+                <td className="py-3 tabular-nums text-error">{overall.incorrect}</td>
                 <td className="py-3 tabular-nums">{overall.completion}%</td>
                 <td className="py-3 tabular-nums">{overall.answered ? `${overall.accuracy}%` : '—'}</td>
               </tr>

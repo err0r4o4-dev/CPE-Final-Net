@@ -1,4 +1,4 @@
-import { ArrowRight, Bookmark, CheckCircle2, ListChecks, PencilLine, RotateCcw, Target, Timer, Trophy } from 'lucide-react';
+import { ArrowRight, Bookmark, CheckCircle2, ListChecks, PencilLine, RotateCcw, Target, Timer, Trophy, XCircle } from 'lucide-react';
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -65,11 +65,17 @@ export function Dashboard() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
         <Stat icon={ListChecks} label="ข้อสอบทั้งหมด" value={String(stats.total)} />
-        <Stat icon={CheckCircle2} label="ทำแล้ว" value={`${stats.answered}`} hint={`Completion ${stats.completion}%`} />
-        <Stat icon={Target} label="ตอบถูกครั้งแรก" value={`${stats.firstCorrect}`} />
-        <Stat icon={Trophy} label="Accuracy" value={stats.answered ? `${stats.accuracy}%` : '—'} hint="จากคำตอบครั้งแรก" />
+        <Stat
+          icon={CheckCircle2}
+          label="ทำแล้ว"
+          value={`${stats.answered}`}
+          hint={`ถูก ${stats.correct} + ผิด ${stats.incorrect} · ${stats.completion}%`}
+        />
+        <Stat icon={Target} label="ตอบถูก" value={`${stats.correct}`} hint="จากคำตอบล่าสุด" />
+        <Stat icon={XCircle} label="ตอบผิด" value={`${stats.incorrect}`} hint="จากคำตอบล่าสุด" />
+        <Stat icon={Trophy} label="Accuracy" value={stats.answered ? `${stats.accuracy}%` : '—'} hint="จากคำตอบล่าสุด" />
       </div>
 
       <div className="grid gap-5 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_clamp(19rem,26vw,28rem)]">

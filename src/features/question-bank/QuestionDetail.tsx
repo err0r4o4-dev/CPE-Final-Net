@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { chapterById } from '@/data/documents';
-import { questions } from '@/data/questions';
+import { questionById, questionsOf } from '@/data/questions';
 import { CHOICE_IDS, answerKey, type ChoiceId } from '@/data/schema';
 import { useBookmarks, useProgress } from '@/hooks/useAppData';
 import { ChoiceList } from '../quiz/ChoiceList';
@@ -13,6 +13,8 @@ import { ExplanationPanel } from '../quiz/ExplanationPanel';
 
 export function QuestionDetail() {
   const { id } = useParams();
+  const found = id ? questionById(id) : undefined;
+  const questions = questionsOf(found?.bank ?? 'main');
   const idx = questions.findIndex((q) => q.id === id);
   const q = questions[idx];
   const { bookmarks, toggle } = useBookmarks();
@@ -52,7 +54,7 @@ export function QuestionDetail() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
       <Link
-        to="/questions"
+        to={q.bank === 'extra' ? '/questions?bank=extra' : '/questions'}
         className="inline-flex min-h-[44px] items-center gap-2 self-start rounded-xl text-[15px] font-medium text-primary"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden /> คลังข้อสอบ
@@ -70,7 +72,9 @@ export function QuestionDetail() {
           )}
         </div>
         <div className="mt-4 flex items-center justify-between gap-2">
-          <h2 className="text-2xl font-bold">ข้อสอบต้นฉบับข้อ {q.number}</h2>
+          <h2 className="text-2xl font-bold">
+            {q.bank === 'extra' ? 'ชุดเพิ่มเติม' : q.number <= 80 ? 'ข้อสอบต้นฉบับ' : 'ข้อเพิ่มเติม'}ข้อ {q.number}
+          </h2>
           <Button
             variant="ghost"
             size="icon"

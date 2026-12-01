@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { questions } from '@/data/questions';
+import { allQuestions, extraQuestions, questionById, questions } from '@/data/questions';
+import { extraRaw } from '@/data/questions/extra';
 import { chapters, documents, documentById, chapterById } from '@/data/documents';
 import { answerKey } from '@/data/schema';
 
@@ -48,7 +49,7 @@ describe('question bank integrity', () => {
   });
 
   it('every reference points to a known lecture document and an in-range 1-based page', () => {
-    for (const q of questions) {
+    for (const q of allQuestions) {
       for (const ref of q.references) {
         const doc = documentById(ref.documentId);
         expect(doc, `${q.id} -> ${ref.documentId}`).toBeDefined();
@@ -57,6 +58,36 @@ describe('question bank integrity', () => {
         expect(ref.page, `${q.id} page ${ref.page}`).toBeLessThanOrEqual(doc!.pageCount);
       }
     }
+  });
+
+  it('extra set 101-205 is separate from the main 100 and keeps the source answer keys', () => {
+    expect(questions.every((q) => q.bank === 'main')).toBe(true);
+    expect(extraQuestions).toHaveLength(105);
+    expect(extraQuestions.map((q) => q.number)).toEqual(Array.from({ length: 105 }, (_, i) => i + 101));
+    expect(new Set(allQuestions.map((q) => q.id)).size).toBe(205);
+    const thai = { ก: 'a', ข: 'b', ค: 'c', ง: 'd', จ: 'e' } as Record<string, string>;
+    for (const src of extraRaw) {
+      const q = extraQuestions.find((x) => x.number === src.id)!;
+      expect(q.bank).toBe('extra');
+      expect(q.text).toBe(src.question);
+      expect(q.choices.map((c) => c.text)).toEqual(src.options.map((o) => o.text));
+      expect(answerKey(q)).toBe(thai[src.correctOptionId]);
+      expect(q.choices.find((c) => c.id === answerKey(q))!.text).toBe(src.answer);
+    }
+  });
+
+  it('extra references use lecture pages only (the exam PDF is not cited as a lecture)', () => {
+    for (const q of extraQuestions) {
+      for (const ref of q.references) expect(documentById(ref.documentId)!.kind).toBe('lecture');
+      expect(chapterById(q.chapterId), q.id).toBeDefined();
+    }
+    expect(extraQuestions.find((q) => q.number === 171)!.chapterId).toBe('ch30');
+    expect(extraQuestions.find((q) => q.number === 166)!.referenceStatus).toBe('reference_not_found');
+  });
+
+  it('extra questions are found by id for practice/exam sessions', () => {
+    expect(questionById('q205')?.bank).toBe('extra');
+    expect(questionById('q01')?.bank).toBe('main');
   });
 
   it('exam pages are within the 9-page exam PDF', () => {

@@ -62,7 +62,9 @@ export const QuestionSchema = z
   .object({
     id: z.string().regex(/^q\d{2,3}$/),
     /** 1–80 = original final exam; 81+ = supplementary practice questions (not in the exam PDF). */
-    number: z.number().int().min(1).max(100),
+    number: z.number().int().min(1).max(999),
+    /** main = original 80 + supplementary 81–100; extra = separate practice set 101+. */
+    bank: z.enum(['main', 'extra']),
     chapterId: z.string(),
     topic: z.string().min(1),
     text: z.string().min(1),

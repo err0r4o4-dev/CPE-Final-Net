@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { EmptyState } from '@/components/ui/empty-state';
 import { chapters } from '@/data/documents';
-import { questions } from '@/data/questions';
+import { BANKS, extraSet, questionsOf, type QuestionBankId } from '@/data/questions';
 import { useBookmarks, useProgress } from '@/hooks/useAppData';
 import { QuestionRow } from './QuestionRow';
 
@@ -17,6 +17,8 @@ export function QuestionBank() {
   const chapter = params.get('chapter') ?? '';
   const state = params.get('state') ?? '';
   const verification = params.get('verify') ?? '';
+  const bank: QuestionBankId = params.get('bank') === 'extra' ? 'extra' : 'main';
+  const questions = questionsOf(bank);
 
   const setParam = (k: string, v: string) => {
     const next = new URLSearchParams(params);
@@ -39,13 +41,38 @@ export function QuestionBank() {
       const hay = [String(q.number), q.text, q.topic, q.keyConcept, ...q.choices.map((c) => c.text)].join(' ').toLowerCase();
       return hay.includes(needle);
     });
-  }, [qText, chapter, state, verification, progress, bookmarks]);
+  }, [questions, qText, chapter, state, verification, progress, bookmarks]);
 
   return (
     <div className="flex flex-col gap-6">
       <div>
         <h1 className="page-title">คลังข้อสอบ</h1>
-        <p className="mt-2 text-muted">ข้อสอบต้นฉบับทั้ง {questions.length} ข้อ เรียงตามหมายเลขเดิม</p>
+        <p className="mt-2 text-muted">
+          {bank === 'main'
+            ? `ชุดหลัก ${questions.length} ข้อ (ต้นฉบับ 1–80 + เพิ่มเติม 81–100) เรียงตามหมายเลขเดิม`
+            : `${extraSet.title} ${questions.length} ข้อ (ข้อ 101–205) — ข้อสอบจำลอง แยกจากชุดหลัก`}
+        </p>
+      </div>
+      <div role="tablist" aria-label="ชุดข้อสอบ" className="flex flex-wrap gap-2">
+        {BANKS.map((b) => (
+          <button
+            key={b.id}
+            type="button"
+            role="tab"
+            aria-selected={bank === b.id}
+            onClick={() => {
+              const next = new URLSearchParams();
+              if (b.id !== 'main') next.set('bank', b.id);
+              setParams(next, { replace: true });
+            }}
+            className={
+              'min-h-[44px] rounded-xl border px-4 text-[15px] font-medium transition-colors ' +
+              (bank === b.id ? 'border-primary bg-primary-soft text-primary' : 'border-border bg-surface hover:bg-surface-2')
+            }
+          >
+            {b.label}
+          </button>
+        ))}
       </div>
       <div className="card grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))]">
         <label className="relative">

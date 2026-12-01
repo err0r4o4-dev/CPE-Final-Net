@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
 
 async function startExam(page: Page, opts: { timer: boolean }) {
   await page.goto('/exam/setup');
-  await page.getByRole('radio', { name: '10 ข้อ' }).click();
+  await expect(page.getByRole('radiogroup', { name: 'จำนวนข้อ' })).toHaveCount(0);
   const timer = page.getByRole('switch', { name: /เปิดตัวจับเวลา/ });
   if ((await timer.getAttribute('aria-checked')) !== String(opts.timer)) await timer.click();
   await page.getByRole('button', { name: 'เริ่มทำข้อสอบ' }).click();
@@ -17,7 +17,7 @@ async function startExam(page: Page, opts: { timer: boolean }) {
 test('exam: no answers/explanations revealed during the exam; score computed after submit', async ({ page }) => {
   await startExam(page, { timer: false });
   // Scoring keys for Q1..Q10: a b a a b b c c d d (Q4 = ก, confirmed by instructor; original mark was ข)
-  const answers = ['a', 'b', 'a', 'a', 'b', 'b', 'c', 'c', 'd'] as const; // Q10 left unanswered
+  const answers = ['a', 'b', 'a', 'a', 'b', 'b', 'c', 'c', 'd'] as const;
   for (let i = 0; i < answers.length; i++) {
     await page.locator(`[data-choice-id="${answers[i]}"]`).click();
     await expect(page.getByText('ตอบถูกต้อง')).toHaveCount(0);
@@ -37,14 +37,14 @@ test('exam: no answers/explanations revealed during the exam; score computed aft
 
   // Refresh keeps state
   await page.reload();
-  await expect(page.getByText('ตอบแล้ว 9 / 10')).toBeVisible();
+  await expect(page.getByText('ตอบแล้ว 9 / 100', { exact: true })).toBeVisible();
 
   await page.getByRole('complementary').getByRole('button', { name: 'ส่งข้อสอบ' }).click();
-  await expect(page.getByText(/ยังมี 1 ข้อที่ยังไม่ได้ตอบ/)).toBeVisible();
+  await expect(page.getByText(/ยังมี 91 ข้อที่ยังไม่ได้ตอบ/)).toBeVisible();
   const confirm = page.getByRole('button', { name: 'ยืนยันส่งข้อสอบ' });
   await confirm.dblclick(); // double-submit must be harmless
   await expect(page).toHaveURL(/\/exam\/results\//);
-  await expect(page.getByTestId('score')).toHaveText('9/10');
+  await expect(page.getByTestId('score')).toHaveText('9/100');
 
   // Exactly one history entry
   const n = await page.evaluate(() => JSON.parse(localStorage.getItem('cpe330.history.v1') ?? '[]').length);
@@ -68,12 +68,11 @@ test('exam: timer shows warning and auto-submits when time runs out', async ({ p
   await page.clock.fastForward('04:05');
   await expect(page).toHaveURL(/\/exam\/results\//);
   await expect(page.getByText('ส่งอัตโนมัติเมื่อหมดเวลา')).toBeVisible();
-  await expect(page.getByTestId('score')).toHaveText('1/10');
+  await expect(page.getByTestId('score')).toHaveText('1/100');
 });
 
 test('exam: shuffled choices keep the correct answer bound to the original choice', async ({ page }) => {
   await page.goto('/exam/setup');
-  await page.getByRole('radio', { name: '10 ข้อ' }).click();
   await page.getByRole('switch', { name: /สุ่มลำดับตัวเลือก/ }).click();
   await page.getByRole('switch', { name: /เปิดตัวจับเวลา/ }).click();
   await page.getByRole('button', { name: 'เริ่มทำข้อสอบ' }).click();
@@ -83,5 +82,5 @@ test('exam: shuffled choices keep the correct answer bound to the original choic
   await page.getByRole('radio', { name: /ARP$/ }).click();
   await page.getByRole('complementary').getByRole('button', { name: 'ส่งข้อสอบ' }).click();
   await page.getByRole('button', { name: 'ยืนยันส่งข้อสอบ' }).click();
-  await expect(page.getByTestId('score')).toHaveText('1/10');
+  await expect(page.getByTestId('score')).toHaveText('1/100');
 });

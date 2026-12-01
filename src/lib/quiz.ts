@@ -7,6 +7,8 @@ export type QuestionFilter = 'all' | 'incorrect' | 'bookmarked' | 'unanswered';
 
 export interface QuizConfig {
   mode: QuizMode;
+  /** Which question set to draw from (main 100 or the separate extra set). Older saved sessions omit it = main. */
+  bank?: 'main' | 'extra';
   count: QuestionCount;
   chapterIds: string[]; // empty = all chapters
   shuffleQuestions: boolean;
@@ -18,6 +20,7 @@ export interface QuizConfig {
 
 export const DEFAULT_CONFIG: QuizConfig = {
   mode: 'practice',
+  bank: 'main',
   count: 20,
   chapterIds: [],
   shuffleQuestions: false,

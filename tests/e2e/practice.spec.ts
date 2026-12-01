@@ -7,10 +7,11 @@ test.beforeEach(async ({ page }) => {
 
 test('practice: answer, check, see explanation and reference, progress recorded', async ({ page }) => {
   await page.goto('/practice/setup');
-  await page.getByRole('radio', { name: '10 ข้อ' }).click();
+  await expect(page.getByRole('radiogroup', { name: 'จำนวนข้อ' })).toHaveCount(0);
+  await expect(page.getByText('พร้อมเริ่ม 100 ข้อ')).toBeVisible();
   await page.getByRole('button', { name: 'เริ่มฝึกทำข้อสอบ' }).click();
   await expect(page).toHaveURL(/\/practice\/session/);
-  await expect(page.getByRole('heading', { name: 'ข้อที่ 1 จาก 10' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'ข้อที่ 1 จาก 100', exact: true })).toBeVisible();
 
   // No answer shown before checking
   await expect(page.getByText('ตอบถูกต้อง')).toHaveCount(0);
@@ -34,7 +35,7 @@ test('practice: answer, check, see explanation and reference, progress recorded'
 
   // Resume after refresh: still on Q2 with answer locked
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'ข้อที่ 2 จาก 10' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'ข้อที่ 2 จาก 100', exact: true })).toBeVisible();
   await expect(page.getByText('ตอบไม่ถูกต้อง').first()).toBeVisible();
 
   // Dashboard uses real stored data
@@ -42,6 +43,37 @@ test('practice: answer, check, see explanation and reference, progress recorded'
   await expect(page.getByRole('link', { name: /ฝึกต่อจากเดิม/ })).toBeVisible();
   await page.goto('/review');
   await expect(page.getByText('โปรโตคอลใดใช้สำหรับกำหนดตำแหน่งของ Network และ Host?')).toBeVisible();
+});
+
+test('practice desktop and mobile: unchecked choices survive question navigation and reload', async ({ page }) => {
+  await page.goto('/practice/setup');
+  await page.getByRole('button', { name: 'เริ่มฝึกทำข้อสอบ' }).click();
+  const firstChoice = page.locator('[data-choice-id="a"]');
+  const secondChoice = page.locator('[data-choice-id="b"]');
+  const check = page.getByRole('button', { name: 'ตรวจคำตอบ' });
+
+  await firstChoice.click();
+  await page.getByRole('button', { name: /ข้อถัดไป/ }).click();
+  await expect(check).toBeDisabled();
+  await secondChoice.click();
+  await page.getByRole('button', { name: /ข้อก่อนหน้า/ }).click();
+  await expect(firstChoice).toHaveAttribute('aria-checked', 'true');
+
+  await page.reload();
+  await expect(firstChoice).toHaveAttribute('aria-checked', 'true');
+  await expect(page.getByText('ตอบถูกต้อง')).toHaveCount(0);
+  await expect(check).toBeEnabled();
+  await expect(page.locator('[aria-label="ความคืบหน้าชุดฝึก"]')).toHaveAttribute('aria-valuenow', '0');
+  const resumedChoice = page.locator('[data-choice-id="c"]');
+  await resumedChoice.click();
+  await check.click();
+  await expect(resumedChoice).toHaveAttribute('aria-checked', 'true');
+  await expect(resumedChoice).toBeDisabled();
+  await expect(page.locator('[aria-label="ความคืบหน้าชุดฝึก"]')).toHaveAttribute('aria-valuenow', '1');
+
+  await page.getByRole('button', { name: /ข้อถัดไป/ }).click();
+  await expect(secondChoice).toHaveAttribute('aria-checked', 'true');
+  await expect(check).toBeEnabled();
 });
 
 test('practice: keyboard can select a choice with arrow keys and submit', async ({ page }) => {

@@ -36,7 +36,6 @@ export function PracticeSession() {
   const { bookmarks, toggle } = useBookmarks();
   const navigate = useNavigate();
   const wide = useMediaQuery('(min-width: 1280px)');
-  const [selected, setSelected] = useState<ChoiceId | null>(null);
   const [navOpen, setNavOpen] = useState(false);
   const [panelOpen, setPanelOpen] = useState(() => {
     try {
@@ -49,10 +48,7 @@ export function PracticeSession() {
   const item = session?.items[session.index];
   const question = item ? questionById(item.questionId) : undefined;
   const submitted = question && session ? session.answers[question.id] : undefined;
-
-  useEffect(() => {
-    setSelected(submitted ?? null);
-  }, [question?.id, submitted]);
+  const selected = submitted ?? (question ? session?.draftAnswers?.[question.id] : undefined) ?? null;
 
   useEffect(() => {
     try {
@@ -86,10 +82,17 @@ export function PracticeSession() {
     window.scrollTo({ top: 0 });
   };
 
+  const choose = (id: ChoiceId) => {
+    if (submitted) return;
+    setSession({ ...session, draftAnswers: { ...session.draftAnswers, [question.id]: id } });
+  };
+
   const submit = () => {
     if (!selected || submitted) return;
+    const draftAnswers = { ...session.draftAnswers };
+    delete draftAnswers[question.id];
     record(question, selected);
-    setSession({ ...session, answers: { ...session.answers, [question.id]: selected } });
+    setSession({ ...session, draftAnswers, answers: { ...session.answers, [question.id]: selected } });
   };
 
   const finish = () => {
@@ -200,7 +203,7 @@ export function PracticeSession() {
             question={question}
             order={item.choiceOrder}
             selected={selected}
-            onSelect={(id) => !submitted && setSelected(id)}
+            onSelect={choose}
             reveal={!!submitted}
             correctId={answerKey(question)}
             disabled={!!submitted}
