@@ -1,0 +1,10 @@
+dist
+node_modules
+package-lock.json
+public/materials
+.extract
+playwright-report
+test-results
+.playwright-mcp
+docs/CONTENT_AUDIT.md
+*.pdf
