@@ -9,17 +9,19 @@
 - เลขหน้าที่เขียนกำกับ (เช่น "Page 384") คือ **หน้าหนังสือเรียน** เก็บแยกในฟิลด์ `textbookPage` ไม่นำไปใช้เป็นหน้า PDF
 - ตรวจคำตอบกับสไลด์: ดึงข้อความทุกหน้าด้วย pdf.js และเรนเดอร์สไลด์ที่เป็นภาพเพื่ออ่านแผนภาพ (เช่น Figure 20.13, 20.14, 20.15, 22.2, 22.5, 26.15) เลขหน้าอ้างอิงเป็น **หน้า PDF แบบ 1-based** ของไฟล์สไลด์
 - ความรู้ที่ไม่ได้มาจากสไลด์ถูกแยกไว้ในฟิลด์ `supplementary` และแสดงในแอปเป็น "ความรู้เพิ่มเติม (นอกสไลด์)"
-- Schema (Zod) และ unit test ตรวจ: 80 ข้อ, ID ไม่ซ้ำ, 5 ตัวเลือก, เฉลยอ้างถึง choice ที่มีอยู่, หน้าอ้างอิงอยู่ในขอบเขต PDF
+- ข้อ 81–100 เป็นข้อสอบเพิ่มเติม (Cryptography, Cyber Attack Lifecycle) ไม่อยู่ในไฟล์ข้อสอบ ไม่มีเฉลยต้นฉบับ เฉลยตรวจกับสไลด์ที่เรนเดอร์เป็นภาพ
+- Schema (Zod) และ unit test ตรวจ: 80 ข้อต้นฉบับ + 20 ข้อเพิ่มเติม, ID ไม่ซ้ำ, 5 ตัวเลือก, เฉลยอ้างถึง choice ที่มีอยู่, หน้าอ้างอิงอยู่ในขอบเขต PDF
 
 ## 2. Summary
 
 | รายการ | จำนวน |
 |---|---|
 | ข้อสอบที่ถอดได้ | 80 / 80 |
-| verified | 63 |
+| ข้อสอบเพิ่มเติม (ข้อ 81+, ไม่อยู่ในไฟล์ข้อสอบ) | 20 |
+| verified | 83 |
 | verified_with_note | 17 |
 | needs_review | 0 |
-| อ้างอิงสไลด์ครบ (found) | 70 |
+| อ้างอิงสไลด์ครบ (found) | 90 |
 | อ้างอิงได้บางส่วน (partial) | 5 |
 | reference_not_found | 5 |
 | เฉลยต้นฉบับ ≠ เฉลยที่ตรวจ | 1 |
@@ -219,6 +221,26 @@
 | 78 | 27 | 27-2 Dynamic Documents | 9 | 497 | ค | ค | verified | Chapter 27 · 37<br>Chapter 27 · 39 |
 | 79 | 27 | 27-2 Active Documents | 9 | 500 | ก | ก | verified | Chapter 27 · 40<br>Chapter 27 · 42 |
 | 80 | 27 | 27-1 URL | 9 | 487 | ง | ง | verified | Chapter 27 · 30<br>Chapter 27 · 27 |
+| 81 | 30 | 30-1 Cryptography components | เพิ่มเติม | — | — | ข | verified | Chapter 30 · 4 |
+| 82 | 30 | 30-1 Cryptography components | เพิ่มเติม | — | — | ค | verified | Chapter 30 · 4 |
+| 83 | 30 | 30-1 Symmetric-key cryptography | เพิ่มเติม | — | — | ค | verified | Chapter 30 · 10<br>Chapter 30 · 13 |
+| 84 | 30 | 30-1 Asymmetric-key cryptography | เพิ่มเติม | — | — | ง | verified | Chapter 30 · 11<br>Chapter 30 · 15 |
+| 85 | 30 | 30-1 Categories of cryptography | เพิ่มเติม | — | — | จ | verified | Chapter 30 · 7<br>Chapter 30 · 15 |
+| 86 | 30 | 30-2 Substitution cipher | เพิ่มเติม | — | — | ก | verified | Chapter 30 · 20<br>Chapter 30 · 17 |
+| 87 | 30 | 30-2 Monoalphabetic cipher | เพิ่มเติม | — | — | ข | verified | Chapter 30 · 21<br>Chapter 30 · 18 |
+| 88 | 30 | 30-2 Polyalphabetic cipher | เพิ่มเติม | — | — | ค | verified | Chapter 30 · 22<br>Chapter 30 · 19 |
+| 89 | 30 | 30-2 Shift (Caesar) cipher | เพิ่มเติม | — | — | ง | verified | Chapter 30 · 19<br>Chapter 30 · 23<br>Chapter 30 · 24 |
+| 90 | 30 | 30-2 Transposition cipher | เพิ่มเติม | — | — | จ | verified | Chapter 30 · 26<br>Chapter 30 · 29 |
+| 91 | 29 | Cyber Security — C.I.A. Triad | เพิ่มเติม | — | — | ค | verified | Chapter 29 · 3 |
+| 92 | 29 | Firewall | เพิ่มเติม | — | — | ข | verified | Chapter 29 · 4 |
+| 93 | 29 | IDS vs IPS | เพิ่มเติม | — | — | ง | verified | Chapter 29 · 5 |
+| 94 | 29 | IDS vs IPS | เพิ่มเติม | — | — | ก | verified | Chapter 29 · 5 |
+| 95 | 29 | Attack Lifecycle — Reconnaissance | เพิ่มเติม | — | — | จ | verified | Chapter 29 · 9<br>Chapter 29 · 7 |
+| 96 | 29 | Attack Lifecycle — Exploit | เพิ่มเติม | — | — | ข | verified | Chapter 29 · 13<br>Chapter 29 · 14 |
+| 97 | 29 | Attack Lifecycle — Payload | เพิ่มเติม | — | — | ค | verified | Chapter 29 · 16<br>Chapter 29 · 17 |
+| 98 | 29 | Malware — Spyware | เพิ่มเติม | — | — | ง | verified | Chapter 29 · 18<br>Chapter 29 · 16 |
+| 99 | 29 | Attack Lifecycle — Command & Control | เพิ่มเติม | — | — | ก | verified | Chapter 29 · 20<br>Chapter 29 · 22 |
+| 100 | 29 | Cyber Attack Lifecycle — 4 ระยะ | เพิ่มเติม | — | — | จ | verified | Chapter 29 · 7<br>Chapter 29 · 6 |
 
 ## 5. Document inventory
 

@@ -125,15 +125,23 @@ export function ReferenceList({ question }: { question: Question }) {
       <dl className="grid gap-x-4 gap-y-1 rounded-xl border border-border p-3 text-[15px] sm:grid-cols-[minmax(0,auto)_minmax(0,1fr)]">
         <dt className="text-muted">ข้อสอบต้นฉบับ</dt>
         <dd>
-          <Link
-            className="inline-flex min-h-[44px] items-center text-primary underline-offset-2 hover:underline"
-            to={`/materials/final-exam?page=${question.examPage}`}
-          >
-            หน้า PDF {question.examPage}
-          </Link>
+          {question.examPage === null ? (
+            'ข้อสอบเพิ่มเติม (ไม่อยู่ในไฟล์ข้อสอบ)'
+          ) : (
+            <Link
+              className="inline-flex min-h-[44px] items-center text-primary underline-offset-2 hover:underline"
+              to={`/materials/final-exam?page=${question.examPage}`}
+            >
+              หน้า PDF {question.examPage}
+            </Link>
+          )}
         </dd>
-        <dt className="text-muted">หน้าหนังสือ (ลายมือ)</dt>
-        <dd>{question.textbookPage ? `Page ${question.textbookPage}` : 'ไม่ได้ระบุในต้นฉบับ'}</dd>
+        {question.examPage !== null && (
+          <>
+            <dt className="text-muted">หน้าหนังสือ (ลายมือ)</dt>
+            <dd>{question.textbookPage ? `Page ${question.textbookPage}` : 'ไม่ได้ระบุในต้นฉบับ'}</dd>
+          </>
+        )}
       </dl>
       {question.references.length === 0 ? (
         <p className="rounded-xl bg-warning-soft px-3 py-2 text-[15px] text-warning">

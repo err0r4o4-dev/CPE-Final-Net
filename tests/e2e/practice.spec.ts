@@ -61,7 +61,7 @@ test('practice: keyboard can select a choice with arrow keys and submit', async 
 
 test('question bank: search, filter, detail and bookmark', async ({ page }) => {
   await page.goto('/questions');
-  await expect(page.getByText('พบ 80 ข้อ')).toBeVisible();
+  await expect(page.getByText('พบ 100 ข้อ')).toBeVisible();
   await page.getByRole('searchbox', { name: 'ค้นหาคำถาม' }).fill('Applet');
   await expect(page.getByText('พบ 1 ข้อ')).toBeVisible();
   await expect(page.getByText('ภาษาโปรแกรมอะไรใช้สำหรับการสร้าง Applet?')).toBeVisible();

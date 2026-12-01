@@ -126,7 +126,8 @@ export interface QInput {
   /** Per-choice overrides of the auto-generated choice explanation. */
   notes?: Partial<Record<ChoiceId, string>>;
   concept: string;
-  examPage: number;
+  /** null = supplementary question that is not part of the exam PDF. */
+  examPage: number | null;
   book: number | null;
   refs: Reference[];
   refStatus?: 'found' | 'partial' | 'reference_not_found';

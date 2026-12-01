@@ -19,12 +19,14 @@ lines.push(
   '- เลขหน้าที่เขียนกำกับ (เช่น "Page 384") คือ **หน้าหนังสือเรียน** เก็บแยกในฟิลด์ `textbookPage` ไม่นำไปใช้เป็นหน้า PDF',
   '- ตรวจคำตอบกับสไลด์: ดึงข้อความทุกหน้าด้วย pdf.js และเรนเดอร์สไลด์ที่เป็นภาพเพื่ออ่านแผนภาพ (เช่น Figure 20.13, 20.14, 20.15, 22.2, 22.5, 26.15) เลขหน้าอ้างอิงเป็น **หน้า PDF แบบ 1-based** ของไฟล์สไลด์',
   '- ความรู้ที่ไม่ได้มาจากสไลด์ถูกแยกไว้ในฟิลด์ `supplementary` และแสดงในแอปเป็น "ความรู้เพิ่มเติม (นอกสไลด์)"',
-  '- Schema (Zod) และ unit test ตรวจ: 80 ข้อ, ID ไม่ซ้ำ, 5 ตัวเลือก, เฉลยอ้างถึง choice ที่มีอยู่, หน้าอ้างอิงอยู่ในขอบเขต PDF',
+  '- ข้อ 81–100 เป็นข้อสอบเพิ่มเติม (Cryptography, Cyber Attack Lifecycle) ไม่อยู่ในไฟล์ข้อสอบ ไม่มีเฉลยต้นฉบับ เฉลยตรวจกับสไลด์ที่เรนเดอร์เป็นภาพ',
+  '- Schema (Zod) และ unit test ตรวจ: 80 ข้อต้นฉบับ + 20 ข้อเพิ่มเติม, ID ไม่ซ้ำ, 5 ตัวเลือก, เฉลยอ้างถึง choice ที่มีอยู่, หน้าอ้างอิงอยู่ในขอบเขต PDF',
   '',
 );
 lines.push('## 2. Summary', '');
 lines.push('| รายการ | จำนวน |', '|---|---|');
-lines.push(`| ข้อสอบที่ถอดได้ | ${questions.length} / 80 |`);
+lines.push(`| ข้อสอบที่ถอดได้ | ${questions.filter((q) => q.examPage !== null).length} / 80 |`);
+lines.push(`| ข้อสอบเพิ่มเติม (ข้อ 81+, ไม่อยู่ในไฟล์ข้อสอบ) | ${questions.filter((q) => q.examPage === null).length} |`);
 lines.push(`| verified | ${count((q) => q.status === 'verified')} |`);
 lines.push(`| verified_with_note | ${count((q) => q.status === 'verified_with_note')} |`);
 lines.push(`| needs_review | ${count((q) => q.status === 'needs_review')} |`);
@@ -55,7 +57,7 @@ for (const q of questions) {
     ? q.references.map((r) => `${documentById(r.documentId)!.chapterLabel} · ${r.page}`).join('<br>')
     : 'reference_not_found';
   lines.push(
-    `| ${q.number} | ${ch.number} | ${q.topic} | ${q.examPage} | ${q.textbookPage ?? '—'} | ${L(q.originalAnswer)} | ${L(q.verifiedAnswer)} | ${q.status} | ${refs} |`,
+    `| ${q.number} | ${ch.number} | ${q.topic} | ${q.examPage ?? 'เพิ่มเติม'} | ${q.textbookPage ?? '—'} | ${L(q.originalAnswer)} | ${L(q.verifiedAnswer)} | ${q.status} | ${refs} |`,
   );
 }
 lines.push('');

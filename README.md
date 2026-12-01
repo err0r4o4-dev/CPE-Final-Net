@@ -1,6 +1,6 @@
 # CPE330 Exam Studio
 
-A web app for practising the CPE330 _Data Communications and Computer Networks_ final exam: all 80 original questions, with verified answers, explanations, and page-level references to the lecture slides.
+A web app for practising the CPE330 _Data Communications and Computer Networks_ final exam: all 80 original questions plus 20 supplementary questions (Cryptography, Cyber Attack Lifecycle), with verified answers, explanations, and page-level references to the lecture slides.
 
 Static React app with no backend. Progress is stored in the browser's `localStorage`.
 
@@ -26,6 +26,7 @@ Static React app with no backend. Progress is stored in the browser's `localStor
 ## Content
 
 - `src/data/questions/part1..4.ts` — the 80 questions, transcribed from the scanned exam pages. Choices are verbatim; Thai labels are ก–จ.
+- `src/data/questions/part5.ts` — supplementary questions 81–100 (Ch30 Cryptography, Ch29 Cyber Attack Lifecycle). They are not in the exam PDF, so `examPage`, `textbookPage` and `originalAnswer` are `null`; answers were checked against the rendered slides.
 - `src/data/documents.ts` — document manifest with stable IDs (`chapter-20`, …). Titles were checked against each PDF's title slide.
 - `docs/CONTENT_AUDIT.md` — generated audit: method, statuses, open issues, and the full inventory.
 - Every question is validated by a Zod schema at load time and by `tests/data`.

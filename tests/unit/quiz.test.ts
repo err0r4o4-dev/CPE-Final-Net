@@ -55,8 +55,8 @@ describe('quiz selection', () => {
       { ...DEFAULT_CONFIG, count: 'all', shuffleChoices: true, shuffleQuestions: true },
       7,
     );
-    expect(items).toHaveLength(80);
-    expect(new Set(items.map((i) => i.questionId)).size).toBe(80);
+    expect(items).toHaveLength(questions.length);
+    expect(new Set(items.map((i) => i.questionId)).size).toBe(questions.length);
     const orders = new Set(items.map((i) => i.choiceOrder.join('')));
     expect(orders.size).toBeGreaterThan(1);
     for (const it of items) {
@@ -95,7 +95,8 @@ describe('progress metrics', () => {
     p = recordAnswer(p, q, answerKey(q)!, 2);
     expect(p[q.id]).toMatchObject({ firstCorrect: false, lastCorrect: true, attempts: 2 });
     const s = computeStats(questions, p);
-    expect(s).toMatchObject({ answered: 1, firstCorrect: 0, accuracy: 0, needsReview: 0, completion: 1.3 });
+    expect(s).toMatchObject({ answered: 1, firstCorrect: 0, accuracy: 0, needsReview: 0 });
+    expect(s.completion).toBeCloseTo(100 / questions.length, 1);
     expect(incorrectIds(p).size).toBe(0);
   });
 });

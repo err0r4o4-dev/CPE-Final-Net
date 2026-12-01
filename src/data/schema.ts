@@ -60,8 +60,9 @@ export type VerificationStatus = z.infer<typeof VerificationStatusSchema>;
 
 export const QuestionSchema = z
   .object({
-    id: z.string().regex(/^q\d{2}$/),
-    number: z.number().int().min(1).max(80),
+    id: z.string().regex(/^q\d{2,3}$/),
+    /** 1–80 = original final exam; 81+ = supplementary practice questions (not in the exam PDF). */
+    number: z.number().int().min(1).max(100),
     chapterId: z.string(),
     topic: z.string().min(1),
     text: z.string().min(1),
@@ -74,8 +75,8 @@ export const QuestionSchema = z
     explanation: z.string().min(1),
     choiceExplanations: z.record(ChoiceIdSchema, z.string().min(1)),
     keyConcept: z.string().min(1),
-    /** 1-based page of the exam PDF. */
-    examPage: z.number().int().min(1).max(9),
+    /** 1-based page of the exam PDF (null for supplementary questions not in the exam). */
+    examPage: z.number().int().min(1).max(9).nullable(),
     /** Textbook page handwritten next to the question in the original ("Page 384"). Not a PDF page. */
     textbookPage: z.number().int().positive().nullable(),
     references: z.array(ReferenceSchema),
