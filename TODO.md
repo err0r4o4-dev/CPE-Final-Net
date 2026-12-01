@@ -13,10 +13,10 @@
 - [x] Phase 9 — Vitest (20) + Playwright (30, desktop + mobile, axe a11y) passing
 - [x] Phase 10 — Dockerfile, nginx, CI workflow; image built and smoke-tested locally
 - [x] Phase 11 — README, DEPLOYMENT, audit report
+- [x] Q4 confirmed by the instructor: ก (ARP). Original mark ข kept as `originalAnswer`; scored by ก
 
 ## Open (needs a person)
 
-- [ ] Q4: confirm with the instructor whether the key is ข (IP) or ก (ARP); currently `needs_review` and scored by the original key
 - [ ] Q72–76 (subnet masks): no slide covers IPv4 subnet masks; add a reference if one exists
 - [ ] Confirm publication rights for questions and PDFs before any public deployment
 - [ ] Decide on access control (public vs closed group)

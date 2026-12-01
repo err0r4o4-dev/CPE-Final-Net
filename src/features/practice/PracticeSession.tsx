@@ -120,13 +120,13 @@ export function PracticeSession() {
   return (
     <div
       className={cn(
-        'mx-auto grid max-w-[1400px] gap-6',
-        panelOpen ? 'xl:grid-cols-[240px_minmax(0,1fr)_400px]' : 'xl:grid-cols-[240px_minmax(0,1fr)]',
+        'grid grid-cols-1 gap-4 xl:gap-5',
+        panelOpen ? 'xl:grid-cols-[18rem_minmax(0,1fr)_clamp(18rem,21vw,26rem)]' : 'xl:grid-cols-[18rem_minmax(0,1fr)]',
       )}
     >
       {/* Left: progress + navigator */}
       <aside className="hidden xl:block">
-        <div className="card sticky top-24 p-4">
+        <div className="card sticky top-[calc(var(--app-header-height)+1rem)] max-h-[calc(100dvh-var(--app-header-height)-2rem)] overflow-y-auto p-4">
           <div className="text-[15px] font-bold">
             ความคืบหน้า <span className="font-normal text-muted">(ทั้งหมด {total} ข้อ)</span>
           </div>
@@ -141,14 +141,14 @@ export function PracticeSession() {
       </aside>
 
       {/* Main question */}
-      <section className="card flex min-w-0 flex-col p-5 md:p-8" aria-labelledby="q-title">
+      <section className="card flex min-w-0 flex-col self-start p-4 [overflow-wrap:anywhere] sm:p-6" aria-labelledby="q-title">
         <div className="flex flex-wrap items-center gap-2">
           <Badge tone="primary">
             CHAPTER {chapter?.number} · {chapter?.title.toUpperCase()}
           </Badge>
           <Badge>{question.topic}</Badge>
         </div>
-        <div className="mt-4 flex items-center justify-between gap-3 border-b border-border pb-4">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
           <h2 className="text-2xl font-bold">
             ข้อที่ {session.index + 1} จาก {total}
           </h2>
@@ -220,18 +220,18 @@ export function PracticeSession() {
           </div>
         )}
 
-        <div className="sticky bottom-0 z-20 -mx-5 mt-8 flex items-center gap-3 border-t border-border bg-surface px-5 py-3 md:static md:mx-0 md:px-0 md:pb-0 md:pt-6">
+        <div className="sticky bottom-0 z-20 -mx-4 mt-8 flex flex-wrap items-center gap-2 border-t border-border bg-surface px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:static sm:mx-0 sm:px-0 sm:pb-0 sm:pt-6">
           <Button
             variant="secondary"
             onClick={() => go(session.index - 1)}
             disabled={session.index === 0}
-            className="flex-1 md:flex-none"
+            className="flex-1 px-2 sm:flex-none sm:px-4"
           >
             <ArrowLeft className="h-5 w-5" aria-hidden /> ข้อก่อนหน้า
           </Button>
-          <div className="flex-1" />
+          <div className="hidden flex-1 sm:block" />
           {session.index < total - 1 ? (
-            <Button onClick={() => go(session.index + 1)} className="flex-1 md:flex-none">
+            <Button onClick={() => go(session.index + 1)} className="flex-1 px-2 sm:flex-none sm:px-4">
               ข้อถัดไป <ArrowRight className="h-5 w-5" aria-hidden />
             </Button>
           ) : (
@@ -244,8 +244,8 @@ export function PracticeSession() {
 
       {/* Right context panel */}
       {wide && panelOpen && (
-        <aside aria-label="เฉลยและหลักการ">
-          <div className="card sticky top-24 max-h-[calc(100vh-120px)] overflow-y-auto p-5">
+        <aside aria-label="เฉลยและหลักการ" className="min-w-0 [overflow-wrap:anywhere]">
+          <div className="card sticky top-[calc(var(--app-header-height)+1rem)] max-h-[calc(100dvh-var(--app-header-height)-2rem)] overflow-y-auto p-5">
             <h2 className="mb-4 text-xl font-bold">เฉลยและหลักการ</h2>
             {submitted ? (
               <ExplanationPanel question={question} order={item.choiceOrder} selected={submitted} />

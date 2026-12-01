@@ -12,12 +12,12 @@ import { QuestionRow } from '../question-bank/QuestionRow';
 export function ChaptersPage() {
   const { progress } = useProgress();
   return (
-    <div className="mx-auto flex max-w-5xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <div>
         <h1 className="page-title">สรุปเนื้อหารายบท</h1>
         <p className="mt-2 text-muted">ชื่อบทตรวจสอบจากสไลด์ชื่อเรื่องภายในเอกสาร</p>
       </div>
-      <ul className="grid gap-4 md:grid-cols-2">
+      <ul className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
         {chapters.map((c) => {
           const qs = questions.filter((q) => q.chapterId === c.id);
           const s = computeStats(qs, progress);

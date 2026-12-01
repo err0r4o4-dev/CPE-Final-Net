@@ -30,8 +30,6 @@ Static React app with no backend. Progress is stored in the browser's `localStor
 - `docs/CONTENT_AUDIT.md` — generated audit: method, statuses, open issues, and the full inventory.
 - Every question is validated by a Zod schema at load time and by `tests/data`.
 
-Status: **80/80 transcribed · 63 verified · 16 verified with note · 1 needs_review (Q4)** · 5 questions (subnet mask Q72–76) have no slide reference (`reference_not_found`) and are verified by calculation.
-
 ## Running locally
 
 Requires Node ≥ 20.
@@ -58,7 +56,7 @@ npm run dev              # http://localhost:5173
 
 ## Architecture
 
-```
+```text
 src/
   app/            routing, theme, document title
   components/     layout (AppShell) + ui (shadcn-style: Button, Badge, Dialog, Switch, Progress)

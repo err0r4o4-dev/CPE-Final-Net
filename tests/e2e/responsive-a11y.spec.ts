@@ -4,6 +4,34 @@ import { expect, test } from '@playwright/test';
 const PAGES = ['/', '/practice/setup', '/questions', '/materials', '/history', '/settings', '/chapters'];
 
 test.describe('responsive & accessibility', () => {
+  test('dashboard uses the available space on a wide screen', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 1000 });
+    await page.goto('/');
+    const main = await page.getByRole('main').boundingBox();
+    const progress = await page.getByRole('heading', { name: 'ความคืบหน้ารายบท' }).boundingBox();
+    expect(progress!.x - main!.x).toBeLessThan(100);
+  });
+
+  test('mobile menu animates, returns focus, and respects reduced motion', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 480 });
+    await page.goto('/');
+    const menu = page.getByRole('button', { name: 'เปิดเมนู' });
+    await menu.focus();
+    await menu.press('Enter');
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    expect(await dialog.evaluate((el) => getComputedStyle(el).animationName)).not.toBe('none');
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeFocused();
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await menu.press('Enter');
+    await expect(dialog).toBeVisible();
+    expect(await dialog.evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
+    await dialog.getByRole('link', { name: 'ตั้งค่า' }).click();
+    await expect(page.getByRole('heading', { name: 'ตั้งค่า', exact: true })).toBeVisible();
+  });
+
   for (const path of PAGES) {
     test(`no horizontal overflow and no serious axe violations: ${path}`, async ({ page }, info) => {
       await page.goto(path);

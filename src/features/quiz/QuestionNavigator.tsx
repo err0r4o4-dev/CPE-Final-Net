@@ -20,7 +20,7 @@ export function QuestionNavigator({
 }) {
   return (
     <div>
-      <ol className="grid grid-cols-5 gap-2" aria-label="ไปยังข้อ">
+      <ol className="grid grid-cols-[repeat(auto-fill,minmax(44px,1fr))] gap-2" aria-label="ไปยังข้อ">
         {Array.from({ length: count }, (_, i) => {
           const s = stateOf(i);
           const isCur = i === current;

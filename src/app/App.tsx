@@ -87,7 +87,7 @@ function NotFound() {
 export function AppRoutes() {
   return (
     <AppShell>
-      <Suspense fallback={<p className="text-muted">กำลังโหลด…</p>}>
+      <Suspense fallback={<p role="status" className="text-muted">กำลังโหลด…</p>}>
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/practice/setup" element={<SetupRoute mode="practice" />} />

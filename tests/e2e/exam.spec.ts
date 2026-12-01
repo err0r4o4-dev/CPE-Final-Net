@@ -16,8 +16,8 @@ async function startExam(page: Page, opts: { timer: boolean }) {
 
 test('exam: no answers/explanations revealed during the exam; score computed after submit', async ({ page }) => {
   await startExam(page, { timer: false });
-  // Original keys for Q1..Q10: a b a b b b c c d d
-  const answers = ['a', 'b', 'a', 'b', 'b', 'b', 'c', 'c', 'd'] as const; // Q10 left unanswered
+  // Scoring keys for Q1..Q10: a b a a b b c c d d (Q4 = ก, confirmed by instructor; original mark was ข)
+  const answers = ['a', 'b', 'a', 'a', 'b', 'b', 'c', 'c', 'd'] as const; // Q10 left unanswered
   for (let i = 0; i < answers.length; i++) {
     await page.locator(`[data-choice-id="${answers[i]}"]`).click();
     await expect(page.getByText('ตอบถูกต้อง')).toHaveCount(0);

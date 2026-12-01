@@ -66,5 +66,5 @@ References: [GitHub App source](https://coolify.io/docs/applications/sources/git
 
 - [ ] Written permission to publish the questions and, if used, the PDFs
 - [ ] Access control decided (public vs closed group), and applied to the PDFs too
-- [ ] Q4 (`needs_review`) confirmed with the instructor, or left visibly flagged
+- [x] Q4 confirmed with the instructor (ก / ARP)
 - [ ] Repository visibility and GitHub App repository access reviewed

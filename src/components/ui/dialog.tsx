@@ -20,10 +20,10 @@ export function DialogContent({
 }) {
   return (
     <D.Portal>
-      <D.Overlay className="fixed inset-0 z-50 bg-black/40" />
+      <D.Overlay className="dialog-overlay fixed inset-0 z-50 bg-black/40" />
       <D.Content
         className={cn(
-          'card fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-[calc(100vw-32px)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto p-6',
+          'card dialog-panel fixed left-1/2 top-1/2 z-50 max-h-[calc(100dvh-max(1rem,env(safe-area-inset-top))-max(1rem,env(safe-area-inset-bottom)))] w-[calc(100%-2*max(1rem,env(safe-area-inset-left),env(safe-area-inset-right)))] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain p-4 sm:p-6',
           className,
         )}
       >
@@ -31,7 +31,7 @@ export function DialogContent({
           <D.Title className="text-xl font-bold">{title}</D.Title>
           <D.Close
             aria-label="ปิด"
-            className="-mr-2 -mt-2 inline-flex h-11 w-11 items-center justify-center rounded-xl hover:bg-surface-2"
+            className="-mr-2 -mt-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl hover:bg-surface-2"
           >
             <X className="h-5 w-5" />
           </D.Close>

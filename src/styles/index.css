@@ -4,6 +4,9 @@
 
 @layer base {
   :root {
+    --app-gutter: clamp(0.75rem, 2vw, 2.5rem);
+    --app-header-height: calc(4rem + env(safe-area-inset-top));
+    --app-nav-height: calc(3.5rem + env(safe-area-inset-bottom));
     /* Semantic tokens (RGB channels). Values from the design brief. */
     --bg: 247 248 250; /* #F7F8FA */
     --surface: 255 255 255; /* #FFFFFF */
@@ -45,6 +48,13 @@
 
   html {
     -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--app-header-height) + 0.5rem);
+    scroll-padding-bottom: calc(var(--app-nav-height) + 0.5rem);
+  }
+  @screen lg {
+    html {
+      scroll-padding-bottom: 0.5rem;
+    }
   }
   body {
     @apply bg-bg font-sans text-fg antialiased;
@@ -72,13 +82,56 @@
 }
 
 @layer components {
+  .app-inset {
+    padding-inline: max(var(--app-gutter), env(safe-area-inset-left))
+      max(var(--app-gutter), env(safe-area-inset-right));
+  }
+  .pdf-stage {
+    block-size: max(16rem, 68dvh);
+  }
+  .pdf-viewer:fullscreen {
+    overflow: auto;
+    padding: var(--app-gutter);
+  }
+  .pdf-viewer:fullscreen .pdf-stage {
+    flex: 1;
+    min-block-size: 10rem;
+  }
   .card {
     @apply rounded-2xl border border-border bg-surface shadow-card;
   }
   .page-title {
-    @apply text-[28px] font-bold tracking-tight md:text-[32px];
+    @apply font-bold tracking-tight;
+    font-size: clamp(1.625rem, 1.3rem + 1.3vw, 2.25rem);
   }
   .muted {
     @apply text-muted;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog-overlay[data-state='open'] {
+    animation: overlay-in 160ms ease-out;
+  }
+  .dialog-panel[data-state='open'],
+  .answer-reveal {
+    animation: panel-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0.5;
+    translate: 0 0.375rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
   }
 }

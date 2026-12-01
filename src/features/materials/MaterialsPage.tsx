@@ -10,12 +10,12 @@ export function MaterialsPage() {
   const refCount = (docId: string) =>
     docId === 'final-exam' ? questions.length : questions.filter((q) => q.references.some((r) => r.documentId === docId)).length;
   return (
-    <div className="mx-auto flex max-w-5xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <div>
         <h1 className="page-title">เอกสารประกอบการเรียน</h1>
         <p className="mt-2 text-muted">เปิดเอกสารทีละไฟล์ ระบบจะโหลดเฉพาะหน้าที่เปิดอ่าน</p>
       </div>
-      <ul className="grid gap-4 md:grid-cols-2">
+      <ul className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
         {documents.map((d) => (
           <li key={d.id}>
             <Link

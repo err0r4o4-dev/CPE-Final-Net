@@ -16,9 +16,9 @@ const NE = null as ExamSession | null;
 
 function Stat({ icon: Icon, label, value, hint }: { icon: typeof Target; label: string; value: string; hint?: string }) {
   return (
-    <div className="card p-5">
+    <div className="card min-w-0 p-3 sm:p-5">
       <div className="flex items-center gap-2 text-sm text-muted">
-        <Icon className="h-4 w-4" aria-hidden /> {label}
+        <Icon className="h-4 w-4 shrink-0" aria-hidden /> {label}
       </div>
       <div className="mt-2 text-3xl font-bold tabular-nums">{value}</div>
       {hint && <div className="mt-1 text-sm text-muted">{hint}</div>}
@@ -45,13 +45,13 @@ export function Dashboard() {
   const review = questions.filter((q) => progress[q.id] && !progress[q.id]!.lastCorrect).slice(0, 5);
 
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-6">
-      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <div className="flex flex-col gap-5 sm:gap-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="page-title">ภาพรวมการเตรียมสอบ</h1>
           <p className="mt-2 text-muted">ข้อสอบปลายภาค CPE330 ต้นฉบับ {questions.length} ข้อ พร้อมเฉลยและแหล่งอ้างอิง</p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex w-full flex-wrap gap-2 sm:w-auto [&>*]:flex-auto sm:[&>*]:flex-none">
           <Button asChild variant="secondary">
             <Link to={practice ? '/practice/session' : '/practice/setup'}>
               <PencilLine className="h-5 w-5" aria-hidden /> {practice ? 'ฝึกต่อจากเดิม' : 'เริ่มฝึก'}
@@ -65,15 +65,15 @@ export function Dashboard() {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
         <Stat icon={ListChecks} label="ข้อสอบทั้งหมด" value={String(stats.total)} />
         <Stat icon={CheckCircle2} label="ทำแล้ว" value={`${stats.answered}`} hint={`Completion ${stats.completion}%`} />
         <Stat icon={Target} label="ตอบถูกครั้งแรก" value={`${stats.firstCorrect}`} />
         <Stat icon={Trophy} label="Accuracy" value={stats.answered ? `${stats.accuracy}%` : '—'} hint="จากคำตอบครั้งแรก" />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <section className="card p-6">
+      <div className="grid gap-5 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_clamp(19rem,26vw,28rem)]">
+        <section className="card min-w-0 p-4 sm:p-6">
           <h2 className="text-xl font-bold">ความคืบหน้ารายบท</h2>
           <ul className="mt-5 flex flex-col gap-5">
             {perChapter.map(({ c, s }) => (
@@ -94,8 +94,8 @@ export function Dashboard() {
           </ul>
         </section>
 
-        <div className="flex flex-col gap-6">
-          <section className="card p-6">
+        <div className="flex min-w-0 flex-col gap-5">
+          <section className="card p-4 sm:p-6">
             <h2 className="text-xl font-bold">ผลการสอบล่าสุด</h2>
             {latest ? (
               <Link to={`/exam/results/${latest.id}`} className="mt-4 block rounded-xl bg-surface-2 p-4 hover:bg-primary-soft">
@@ -109,8 +109,8 @@ export function Dashboard() {
             )}
           </section>
 
-          <section className="card p-6">
-            <div className="flex items-center justify-between">
+          <section className="card p-4 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-xl font-bold">ข้อที่ควรทบทวน</h2>
               <span className="text-sm text-muted">{stats.needsReview} ข้อ</span>
             </div>
@@ -123,7 +123,7 @@ export function Dashboard() {
                       className="flex min-h-[44px] items-center gap-2 rounded-xl px-2 text-[15px] hover:bg-surface-2"
                     >
                       <RotateCcw className="h-4 w-4 shrink-0 text-error" aria-hidden />
-                      <span className="truncate">
+                      <span className="[overflow-wrap:anywhere]">
                         ข้อ {q.number}: {q.text}
                       </span>
                     </Link>

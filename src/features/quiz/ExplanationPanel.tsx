@@ -38,7 +38,7 @@ export function ExplanationPanel({
       {showResult && selected != null && (
         <div
           className={cn(
-            'flex items-center gap-3 rounded-2xl px-4 py-3 text-lg font-bold',
+            'answer-reveal flex items-center gap-3 rounded-2xl px-4 py-3 text-lg font-bold',
             correct ? 'bg-success-soft text-success' : 'bg-error-soft text-error',
           )}
         >
@@ -122,7 +122,7 @@ export function ExplanationPanel({
 export function ReferenceList({ question }: { question: Question }) {
   return (
     <Section title="แหล่งอ้างอิง" icon={FileText}>
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-xl border border-border p-3 text-[15px]">
+      <dl className="grid gap-x-4 gap-y-1 rounded-xl border border-border p-3 text-[15px] sm:grid-cols-[minmax(0,auto)_minmax(0,1fr)]">
         <dt className="text-muted">ข้อสอบต้นฉบับ</dt>
         <dd>
           <Link

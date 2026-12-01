@@ -57,6 +57,14 @@ describe('question bank integrity', () => {
     }
   });
 
+  it('Q4 keeps the original mark (ข) and scores by the instructor-confirmed answer (ก)', () => {
+    const q4 = questions.find((q) => q.id === 'q04')!;
+    expect(q4.originalAnswer).toBe('b');
+    expect(q4.verifiedAnswer).toBe('a');
+    expect(answerKey(q4)).toBe('a');
+    expect(q4.auditNote).toContain('ผู้สอนยืนยัน');
+  });
+
   it('reference_not_found items have no fabricated references', () => {
     for (const q of questions.filter((x) => x.referenceStatus === 'reference_not_found')) expect(q.references).toHaveLength(0);
   });

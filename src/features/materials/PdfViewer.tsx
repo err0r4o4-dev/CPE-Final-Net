@@ -129,11 +129,17 @@ export function PdfViewer() {
   return (
     <div
       ref={rootRef}
-      className="mx-auto flex max-w-5xl flex-col gap-4 bg-bg"
+      className="pdf-viewer flex min-w-0 flex-col gap-4 bg-bg"
       onKeyDown={(e) => {
-        if (e.target instanceof HTMLInputElement) return;
-        if (e.key === 'ArrowRight' || e.key === 'PageDown') goTo(page + 1);
-        if (e.key === 'ArrowLeft' || e.key === 'PageUp') goTo(page - 1);
+        const target = e.target;
+        if (target instanceof HTMLInputElement || (target instanceof Node && wrapRef.current?.contains(target))) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+          e.preventDefault();
+          goTo(page + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(page - 1);
+        }
       }}
     >
       <div className="flex flex-wrap items-center gap-3">
@@ -144,11 +150,11 @@ export function PdfViewer() {
         </Button>
         <div className="min-w-0 flex-1">
           <div className="text-sm text-muted">{doc.chapterLabel}</div>
-          <h1 className="truncate text-xl font-bold md:text-2xl">{doc.title}</h1>
+          <h1 className="text-xl font-bold [overflow-wrap:anywhere] md:text-2xl">{doc.title}</h1>
         </div>
       </div>
 
-      <div className="card sticky top-[72px] z-20 flex flex-wrap items-center justify-between gap-2 p-2">
+      <div className="card flex shrink-0 flex-wrap items-center justify-between gap-1 p-2 md:sticky md:top-[calc(var(--app-header-height)+0.5rem)] md:z-20">
         <div className="flex items-center gap-1">
           <Button variant="ghost" size="icon" onClick={() => goTo(page - 1)} disabled={page <= 1} aria-label="หน้าก่อนหน้า">
             <ChevronLeft className="h-5 w-5" />
@@ -179,11 +185,11 @@ export function PdfViewer() {
             <ChevronRight className="h-5 w-5" />
           </Button>
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-x-0.5 sm:gap-1">
           <Button variant="ghost" size="icon" onClick={() => zoomStep(-1)} aria-label="ซูมออก">
             <ZoomOut className="h-5 w-5" />
           </Button>
-          <span className="w-14 text-center text-sm tabular-nums text-muted" aria-live="polite">
+          <span className="min-w-11 text-center text-sm tabular-nums text-muted" aria-live="polite">
             {zoom === 'fit' ? 'พอดี' : `${Math.round(zoom * 100)}%`}
           </span>
           <Button variant="ghost" size="icon" onClick={() => zoomStep(1)} aria-label="ซูมเข้า">
@@ -211,9 +217,16 @@ export function PdfViewer() {
 
       {doc.note && <p className="text-sm text-muted">{doc.note}</p>}
 
-      <div ref={wrapRef} className="card relative min-h-[60vh] overflow-auto p-0" aria-busy={status === 'loading' || rendering}>
+      <div
+        ref={wrapRef}
+        className="pdf-stage card relative overflow-auto"
+        aria-busy={status === 'loading' || rendering}
+        aria-label="หน้าที่แสดงในเอกสาร"
+        role="region"
+        tabIndex={0}
+      >
         {status === 'error' ? (
-          <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 p-6 text-center" role="alert">
+          <div className="flex min-h-full flex-col items-center justify-center gap-3 p-4 text-center sm:p-6" role="alert">
             <FileWarning className="h-10 w-10 text-warning" aria-hidden />
             <p className="font-semibold">ไม่สามารถโหลดเอกสารได้</p>
             <p className="max-w-md text-sm text-muted">

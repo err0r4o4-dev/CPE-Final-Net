@@ -86,10 +86,10 @@ export function ExamSession() {
     session.answers[session.items[i]!.questionId] ? ('answered' as const) : ('unanswered' as const);
 
   return (
-    <div className="mx-auto grid max-w-[1200px] gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
-      <section className="card flex min-w-0 flex-col p-5 md:p-8" aria-labelledby="q-title">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_18rem] xl:gap-6">
+      <section className="card flex min-w-0 flex-col self-start p-4 [overflow-wrap:anywhere] sm:p-6" aria-labelledby="q-title">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Badge tone="primary">โหมดจำลองสอบ</Badge>
             <h2 className="text-2xl font-bold">
               ข้อที่ {session.index + 1} จาก {total}
@@ -143,7 +143,7 @@ export function ExamSession() {
           )}
         </div>
 
-        <div className="sticky bottom-0 z-20 -mx-5 mt-8 flex items-center gap-3 border-t border-border bg-surface px-5 py-3 md:static md:mx-0 md:px-0 md:pb-0 md:pt-6">
+        <div className="sticky bottom-0 z-20 -mx-4 mt-8 flex flex-wrap items-center gap-2 border-t border-border bg-surface px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:static sm:mx-0 sm:px-0 sm:pb-0 sm:pt-6">
           <Button
             variant="secondary"
             onClick={() => go(session.index - 1)}
@@ -166,7 +166,7 @@ export function ExamSession() {
       </section>
 
       <aside aria-label="สถานะการสอบ">
-        <div className="card sticky top-24 p-4">
+        <div className="card p-4 lg:sticky lg:top-[calc(var(--app-header-height)+1rem)] lg:max-h-[calc(100dvh-var(--app-header-height)-2rem)] lg:overflow-y-auto">
           <div className="text-[15px] font-bold">
             ตอบแล้ว {answered} / {total}
           </div>

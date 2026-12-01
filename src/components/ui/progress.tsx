@@ -22,8 +22,8 @@ export function ProgressBar({
       className={cn('h-2 w-full overflow-hidden rounded-full bg-surface-2', className)}
     >
       <div
-        className={cn('h-full rounded-full transition-[width]', tone === 'success' ? 'bg-success' : 'bg-primary')}
-        style={{ width: `${v}%` }}
+        className={cn('h-full origin-left motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out', tone === 'success' ? 'bg-success' : 'bg-primary')}
+        style={{ transform: `scaleX(${v / 100})` }}
       />
     </div>
   );

@@ -67,8 +67,13 @@ test('question bank: search, filter, detail and bookmark', async ({ page }) => {
   await expect(page.getByText('ภาษาโปรแกรมอะไรใช้สำหรับการสร้าง Applet?')).toBeVisible();
   await page.getByRole('searchbox', { name: 'ค้นหาคำถาม' }).fill('');
   await page.getByRole('combobox', { name: 'กรองตามสถานะการตรวจสอบ' }).selectOption('needs_review');
-  await expect(page.getByText('พบ 1 ข้อ')).toBeVisible();
-  await expect(page.getByText('ต้องตรวจสอบเพิ่มเติม').first()).toBeVisible();
+  await expect(page.getByText('พบ 0 ข้อ')).toBeVisible();
+  await page.getByRole('combobox', { name: 'กรองตามสถานะการตรวจสอบ' }).selectOption('verified_with_note');
+  await expect(page.getByText('โปรโตคอลใดที่ทำการ Unicasting เมื่อพบโฮสต์ปลายทางที่ต้องการแล้ว?')).toBeVisible();
+  // Q4: instructor-confirmed answer (ก) differs from the original marked key (ข); both are shown
+  await page.goto('/questions/q04');
+  await page.getByRole('button', { name: 'ดูเฉลยทันที' }).click();
+  await expect(page.getByText('เฉลยต้นฉบับ: ข · เฉลยที่ตรวจสอบแล้ว: ก')).toBeVisible();
   await page.goto('/questions/q18');
   await page.getByRole('button', { name: 'ดูเฉลยทันที' }).click();
   await expect(page.getByText('IPv6 = 128 bits = 16 bytes = 32 hex digits')).toBeVisible();

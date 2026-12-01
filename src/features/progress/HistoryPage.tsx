@@ -16,7 +16,7 @@ export function HistoryPage() {
   const overall = useMemo(() => computeStats(questions, progress), [progress]);
 
   return (
-    <div className="mx-auto flex max-w-5xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <div>
         <h1 className="page-title">ประวัติและสถิติ</h1>
         <p className="mt-2 text-muted">ข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น</p>

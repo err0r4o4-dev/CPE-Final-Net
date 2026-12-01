@@ -17,12 +17,12 @@
 |---|---|
 | ข้อสอบที่ถอดได้ | 80 / 80 |
 | verified | 63 |
-| verified_with_note | 16 |
-| needs_review | 1 |
+| verified_with_note | 17 |
+| needs_review | 0 |
 | อ้างอิงสไลด์ครบ (found) | 70 |
 | อ้างอิงได้บางส่วน (partial) | 5 |
 | reference_not_found | 5 |
-| เฉลยต้นฉบับ ≠ เฉลยที่ตรวจ | 0 |
+| เฉลยต้นฉบับ ≠ เฉลยที่ตรวจ | 1 |
 
 ## 3. Items requiring attention
 
@@ -32,11 +32,11 @@
 - เฉลยต้นฉบับ: ก · เฉลยที่ตรวจ: ก
 - หมายเหตุ: ต้นฉบับมีลายมืออธิบายว่า IP รองรับ broadcast แต่ไม่ได้ออกแบบมาเพื่อ broadcast โดยตรง คำตอบ ARP สอดคล้องกับสไลด์
 
-### ข้อ 4 — `needs_review` / `found`
+### ข้อ 4 — `verified_with_note` / `found`
 
 - โจทย์: โปรโตคอลใดที่ทำการ Unicasting เมื่อพบโฮสต์ปลายทางที่ต้องการแล้ว?
-- เฉลยต้นฉบับ: ข · เฉลยที่ตรวจ: —
-- หมายเหตุ: เฉลยต้นฉบับ = ข (IP) แต่หลักฐานในสไลด์ (Ch20 หน้า 11, 13) ชี้ว่า ARP reply เป็น unicast ซึ่งอาจหมายถึงตัวเลือก ก ควรสอบถามผู้สอน ระบบใช้เฉลยต้นฉบับในการให้คะแนน
+- เฉลยต้นฉบับ: ข · เฉลยที่ตรวจ: ก
+- หมายเหตุ: เฉลยต้นฉบับ = ข (IP) แต่สไลด์ (Ch20 หน้า 11, 13) ระบุว่า ARP reply เป็น unicast ผู้สอนยืนยันว่าคำตอบที่ถูกคือ ก (ARP) ระบบให้คะแนนตาม ก
 
 ### ข้อ 5 — `verified_with_note` / `partial`
 
@@ -142,7 +142,7 @@
 | 1 | 20 | 20.1 ARP | 1 | — | ก | ก | verified | Chapter 20 · 2<br>Chapter 20 · 11 |
 | 2 | 20 | 20.2 IP | 1 | — | ข | ข | verified | Chapter 20 · 2<br>Chapter 20 · 18 |
 | 3 | 20 | 20.1 ARP | 1 | — | ก | ก | verified_with_note | Chapter 20 · 13<br>Chapter 20 · 11 |
-| 4 | 20 | 20.1 ARP / 20.2 IP | 1 | — | ข | — | needs_review | Chapter 20 · 13<br>Chapter 20 · 11 |
+| 4 | 20 | 20.1 ARP / 20.2 IP | 1 | — | ข | ก | verified_with_note | Chapter 20 · 13<br>Chapter 20 · 11 |
 | 5 | 20 | 20.2 IP | 1 | — | ข | ข | verified_with_note | Chapter 20 · 16<br>Chapter 20 · 31 |
 | 6 | 20 | 20.2 IP | 1 | — | ข | ข | verified | Chapter 20 · 17<br>Chapter 20 · 18 |
 | 7 | 20 | 20.2 IP — MTU | 1 | — | ค | ค | verified | Chapter 20 · 24 |
