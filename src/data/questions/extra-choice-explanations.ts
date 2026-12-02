@@ -1,4 +1,4 @@
-type ChoiceExplanations = readonly [string, string, string, string, string];
+  type ChoiceExplanations = readonly [string, string, string, string, string];
 
 // Entries follow the source question number and the original choice order (a–e).
 export const extraChoiceExplanations: Partial<Record<number, ChoiceExplanations>> = {
